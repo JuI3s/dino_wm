@@ -1,0 +1,177 @@
+# Pretrained Wall control experiments
+
+The runnable experiment is `wall_control.py`. It uses the authors' **epoch-65
+Wall checkpoint**, frozen DINOv2 ViT-S/14, original Wall simulator, original
+data normalization, and original success threshold (state distance < 4.5).
+There is no training. `planner_smoke.py` is the earlier analytic toy benchmark.
+
+## What this adds to the paper
+
+DINO-WM already uses MPC. Section 3.2 and Appendix A.5.1 describe optimizing
+an action sequence with CEM, executing its first k actions, and replanning from
+the next observation. Appendix A.5.3 already compares open-loop planning with
+MPC. Our execution-interval experiment is a parameter ablation within their MPC
+framework, not the introduction of MPC or a new control algorithm.
+
+In the local base revision `0a9492fa`, `conf/plan_wall.yaml` sets both horizon
+and execution interval to 5 model chunks. The original `plan.py` also overwrites
+the execution interval with `goal_H`; this branch removes that override. The
+planner itself already supports shorter execution intervals and shifted warm
+starts. The paper describes k generically; the local configuration alone does
+not establish which k was used for every reported paper experiment.
+
+Labels such as CEM, move-blocked CEM, and CEM + proximal below name the inner
+optimizer: all three use an outer MPC loop. The measured 55% to 80% change
+compares two MPC execution intervals at our smaller inference budget and is
+not an improvement over the paper's reported 96% Wall success rate.
+
+## Demonstrated gains
+
+**More frequent MPC feedback:** on 20 fresh paired goals (seeds 20001–21882),
+executing one model chunk before replanning improves success by 25 percentage
+points, at about 3.2x the total planning time:
+
+| Execution interval | Success | Mean final distance | Mean total planning time | Mean executed chunks |
+|---|---:|---:|---:|---:|
+| 5 chunks | 11/20 (55%) | 9.52 | 5.58 s | 12.75 |
+| 1 chunk | 16/20 (80%) | 6.38 | 17.83 s | 8.15 |
+
+Five failures are recovered, with no lost successes in these 20 cases. Both
+controllers have the same 75-physical-action limit and 32x4 CEM budget per solve.
+The improvement also holds when success is checked at every model-chunk boundary
+for **both** trajectories, so it is not just more frequent stopping checks.
+These are observed small-sample results, not proof of a general advantage or
+an equal-compute comparison. Settings were fixed after the five-case pilot,
+which improved from 4/5 to 5/5; the fresh goals were selected before evaluation.
+See `results/wall_feedback_protocol.json`, `results/wall_feedback_summary.json`,
+and `results/wall_feedback.png`.
+
+**Observation caching:** **2.618 s to 2.172 s per plan (17.0% less time)** on
+8 paired goals, with both execution orders tested. Every recorded action and
+simulator path is identical between the two implementations. Both controllers
+in the feedback comparison already use caching.
+
+## Other classical control results
+
+On a separate set of 20 held-out goals (seeds 1001–2882), with the fixed small
+inference budget below and feedback every five chunks:
+
+| Controller | Success | Mean final distance | Mean total planning time per episode |
+|---|---:|---:|---:|
+| CEM | 14/20 | 7.31 | 4.68 s |
+| Move-blocked CEM | 12/20 | 7.16 | 5.39 s |
+| CEM + proximal | 11/20 | 10.06 | 4.59 s |
+
+There is **no overall success-rate improvement** from the classical variants
+in this experiment. Move blocking rescues 2 CEM failures but loses 4 CEM successes;
+the hybrid rescues 1 and loses 4. The slightly smaller mean error from move
+blocking is not evidence of general superiority. Plain gradient shooting failed
+all 5 pilot cases; proximal shooting from zero failed both initial pilot cases.
+
+Exact paired caching results, all per-case metrics, and the optimizer comparison
+figure are in
+[`results/wall_summary.json`](results/wall_summary.json),
+[`results/wall_runs.json`](results/wall_runs.json), and
+[`results/wall_results.png`](results/wall_results.png).
+
+## Run it
+
+```bash
+python -m pip install -r benchmarks/wall_requirements.txt
+python -m benchmarks.fetch_wall
+# One real failure recovered by frequent feedback, suitable for a live demo:
+python -m benchmarks.wall_control --methods cem mpc1 --episodes 1 \
+  --offset 20792 --output demo_outputs/wall_live_demo
+# Reproduce the full feedback experiment:
+python -m benchmarks.wall_control --methods cem mpc1 --episodes 20 \
+  --offset 20000 --grad-steps 10 --max-chunks 15 \
+  --output demo_outputs/wall_feedback
+# Reproduce the separate optimizer comparison:
+python -m benchmarks.wall_control --methods cem blocked_cem hybrid \
+  --episodes 20 --offset 1000 --grad-steps 10 --max-chunks 15 \
+  --output demo_outputs/wall_holdout
+```
+
+Use `/private/tmp/dino-bench-env/bin/python` on the current machine. MPS needs
+normal macOS GPU access; the Codex sandbox needs approval to run it. CPU is
+supported with `--device cpu` but substantially slower. Assets (~2.7 GB of
+downloads) are cached under ignored `demo_outputs/assets`; only Wall metadata
+and its checkpoint are extracted. SHA-256 checks verify the downloads.
+
+## What changes between controllers
+
+- **CEM:** repository optimizer, terminal visual + proprioceptive latent MSE,
+  32 candidates x 4 updates, 8 elites. Observation caching is enabled.
+- **MPC1:** the same CEM plan, but execute one chunk and replan with new
+  observations and the shifted previous plan as the initial mean. Each solve
+  has the same budget; total planning work per episode increases.
+- **Move-blocked CEM:** same optimizer and cost; one physical command is repeated
+  across each 5-action chunk. This reduces the search from 50 to 10 variables.
+  Each physical action keeps marginal sampling standard deviation 1; correlation
+  changes the distribution of total displacement. It is a different search prior.
+- **Gradient:** differentiable shooting from zero (then shifted warm starts),
+  with backtracking and no action regularizer. Explored in the pilot.
+- **Proximal:** the gradient controller with quadratic action effort and
+  first-difference smoothness penalties. Explored in the initial pilot.
+- **Hybrid:** 32 candidates x 2 CEM updates, then 10 proximal-gradient iterations.
+  CEM finds an initial route; local optimization refines its controls. The exact
+  quadratic prox solves `(I + eta*(effort*I + smooth*D.T*D))*u_next = u-eta*grad`.
+  Backtracking rejects increases in the combined objective. Effort=.001,
+  smooth=.01, initial step size=10. No convexity/global-optimality claim for
+  the learned goal cost.
+
+All use horizon 5; the first comparison executes 5 model chunks before feedback,
+while MPC1 executes 1. All allow at most 15 chunks (75 physical actions).
+They see the same image/proprioceptive inputs;
+there is no privileged collision geometry in their costs. The runner steps the
+real simulator incrementally, without inner-loop simulator queries or replay.
+Goal sampling and collision handling use the original environment code.
+
+## How comparisons are controlled
+
+Pilot seeds are 1, 100, 199, 298, 397. The 20 held-out seeds and fixed settings
+are recorded in `results/wall_protocol.json`. No parameters are changed using
+the held-out outcomes. Each method receives identical start/goal pairs and
+execution caps. Sampling controllers have matched candidate counts; the hybrid
+trades sampling for gradients, so report measured time as well as success.
+
+GPU timing is synchronized and initial kernels are warmed up. Caching is tested
+separately with identical seeds and an explicit comparison of **all actions and
+simulator trajectories**. Reproduce the two orders with:
+
+```bash
+python -m benchmarks.wall_control --methods uncached cem --episodes 3 \
+  --max-chunks 5 --output demo_outputs/wall_cache
+python -m benchmarks.wall_control --methods cem uncached --episodes 5 \
+  --offset 10000 --max-chunks 5 --output demo_outputs/wall_cache_reverse
+python -m benchmarks.summarize_wall
+```
+
+This is a small-budget experiment on the paper's task, not a reproduction of
+its published 50-case, higher-budget/unbounded-MPC success rate. The results
+support conclusions about these settings. Raw trajectories and videos live in
+`demo_outputs`; versionable per-case metrics and the figure live in `results`.
+The illustrative GIF selects the first held-out CEM failure recovered by an
+alternative; aggregate metrics include every case, including regressions.
+The feedback GIF uses the same selection rule on the fresh feedback set.
+GIF frames advance by physical actions; GPU planning pauses are omitted.
+
+## Easiest next experiment
+
+Try adaptive feedback: observe every chunk, but replan only when the predicted
+next observation disagrees with the observed one beyond a fixed threshold.
+Use frozen DINO/proprioceptive prediction residuals; no new training is needed.
+Choose the threshold on pilot goals, then compare against both fixed intervals
+on new paired goals. Report success, physical steps, **total inference time**
+(including the extra encodings), and replan count. The current results motivate
+this experiment but do not yet show that such a trigger preserves the gain.
+
+## Research connection
+
+The control changes are established ideas applied to this checkpoint, not new
+algorithms. [Move blocking](https://doi.org/10.1016/j.automatica.2010.04.010)
+reduces control variables; [iCEM](https://proceedings.mlr.press/v155/pinneri21a.html)
+motivates structured sampling but its full algorithm is not implemented here.
+[Proximal gradient](https://web.stanford.edu/~boyd/papers/prox_algs.html) handles
+the quadratic action penalties. The experiment asks whether these choices help
+the visual planning setup in [DINO-WM](https://arxiv.org/abs/2411.04983).

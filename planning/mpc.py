@@ -26,6 +26,7 @@ class MPCPlanner(BasePlanner):
         wandb_run,
         logging_prefix="mpc",
         log_filename="logs.json",
+        eval_subplans=True,
         **kwargs,
     ):
         super().__init__(
@@ -48,7 +49,7 @@ class MPCPlanner(BasePlanner):
             action_dim=self.action_dim,
             objective_fn=self.objective_fn,
             preprocessor=self.preprocessor,
-            evaluator=self.evaluator,  # evaluator is shared for mpc and sub_planner
+            evaluator=self.evaluator if eval_subplans else None,
             wandb_run=self.wandb_run,
             log_filename=None,
         )
@@ -76,6 +77,8 @@ class MPCPlanner(BasePlanner):
             actions: (B, T, action_dim) torch.Tensor
         """
         n_evals = obs_0["visual"].shape[0]
+        self.iter = 0
+        self.planned_actions = []
         self.is_success = np.zeros(n_evals, dtype=bool)
         self.action_len = np.full(n_evals, np.inf)
         init_obs_0, init_state_0 = self.evaluator.get_init_cond()

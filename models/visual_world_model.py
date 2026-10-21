@@ -93,7 +93,10 @@ class VWorldModel(nn.Module):
         input :  obs (dict): "visual", "proprio", (b, num_frames, 3, img_size, img_size) 
         output:    z (tensor): (b, num_frames, num_patches, emb_dim)
         """
-        z_dct = self.encode_obs(obs)
+        return self.encode_from_latent(self.encode_obs(obs), act)
+
+    def encode_from_latent(self, z_dct, act):
+        """Attach candidate actions to cached observation features."""
         act_emb = self.encode_act(act)
         if self.concat_dim == 0:
             z = torch.cat(
@@ -289,10 +292,14 @@ class VWorldModel(nn.Module):
                 visuals: (b, t+n+1, 3, img_size, img_size)
                 z: (b, t+n+1, num_patches, emb_dim)
         """
-        num_obs_init = obs_0['visual'].shape[1]
+        return self.rollout_from_latent(self.encode_obs(obs_0), act)
+
+    def rollout_from_latent(self, z_obs_0, act):
+        """Same rollout, with observations already encoded (actions stay variable)."""
+        num_obs_init = z_obs_0['visual'].shape[1]
         act_0 = act[:, :num_obs_init]
         action = act[:, num_obs_init:] 
-        z = self.encode(obs_0, act_0)
+        z = self.encode_from_latent(z_obs_0, act_0)
         t = 0
         inc = 1
         while t < action.shape[1]:

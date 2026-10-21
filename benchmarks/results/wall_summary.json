@@ -1,0 +1,49 @@
+{
+  "cem": {
+    "n": 20,
+    "successes": 14,
+    "mean_distance": 7.313103840936568,
+    "median_distance": 2.1563136391582085,
+    "mean_planning_s": 4.676849485444836,
+    "mean_chunks": 10.75
+  },
+  "blocked_cem": {
+    "n": 20,
+    "successes": 12,
+    "mean_distance": 7.159124384687621,
+    "median_distance": 3.5869784998838012,
+    "mean_planning_s": 5.387816874802229,
+    "mean_chunks": 12.5,
+    "mean_distance_change_vs_cem_95ci": [
+      -4.234874222524559,
+      3.206254714900126
+    ],
+    "success_wins_vs_cem": 2,
+    "success_losses_vs_cem": 4
+  },
+  "hybrid": {
+    "n": 20,
+    "successes": 11,
+    "mean_distance": 10.058305875865523,
+    "median_distance": 3.9496746440679864,
+    "mean_planning_s": 4.594880962499883,
+    "mean_chunks": 11.0,
+    "mean_distance_change_vs_cem_95ci": [
+      -1.1800661127740708,
+      6.444817840393108
+    ],
+    "success_wins_vs_cem": 1,
+    "success_losses_vs_cem": 4
+  },
+  "cache": {
+    "n": 8,
+    "uncached_mean_s": 2.617894692619302,
+    "cached_mean_s": 2.17225354162656,
+    "time_reduction_percent": 17.02288301546848
+  },
+  "illustrative_gif": {
+    "seed": 1100,
+    "comparison": "hybrid",
+    "selection": "First baseline failure recovered by an alternative, otherwise first case"
+  }
+}

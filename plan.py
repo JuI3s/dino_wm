@@ -191,7 +191,6 @@ class PlanWorkspace:
         from planning.mpc import MPCPlanner
         if isinstance(self.planner, MPCPlanner):
             self.planner.sub_planner.horizon = cfg_dict["goal_H"]
-            self.planner.n_taken_actions = cfg_dict["goal_H"]
         else:
             self.planner.horizon = cfg_dict["goal_H"]
 
@@ -407,6 +406,7 @@ def load_model(model_ckpt, train_cfg, num_action_repeat, device):
         num_proprio_repeat=train_cfg.num_proprio_repeat,
     )
     model.to(device)
+    model.eval()
     return model
 
 
@@ -457,6 +457,7 @@ def planning_main(cfg_dict):
         Path(model_path) / "checkpoints" / f"model_{cfg_dict['model_epoch']}.pth"
     )
     model = load_model(model_ckpt, model_cfg, num_action_repeat, device=device)
+    env_kwargs = {**model_cfg.env.kwargs, **cfg_dict.get("env_overrides", {})}
 
     # use dummy vector env for wall and deformable envs
     if model_cfg.env.name == "wall" or model_cfg.env.name == "deformable_env":
@@ -464,7 +465,7 @@ def planning_main(cfg_dict):
         env = SerialVectorEnv(
             [
                 gym.make(
-                    model_cfg.env.name, *model_cfg.env.args, **model_cfg.env.kwargs
+                    model_cfg.env.name, *model_cfg.env.args, **env_kwargs
                 )
                 for _ in range(cfg_dict["n_evals"])
             ]
@@ -473,7 +474,7 @@ def planning_main(cfg_dict):
         env = SubprocVectorEnv(
             [
                 lambda: gym.make(
-                    model_cfg.env.name, *model_cfg.env.args, **model_cfg.env.kwargs
+                    model_cfg.env.name, *model_cfg.env.args, **env_kwargs
                 )
                 for _ in range(cfg_dict["n_evals"])
             ]

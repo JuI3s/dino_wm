@@ -1,0 +1,48 @@
+{
+  "checkpoint": "OSF outputs/wall_single/checkpoints/model_latest.pth, epoch 65",
+  "device": "Apple M2 Pro / MPS",
+  "seeds": [
+    20001,
+    20100,
+    20199,
+    20298,
+    20397,
+    20496,
+    20595,
+    20694,
+    20793,
+    20892,
+    20991,
+    21090,
+    21189,
+    21288,
+    21387,
+    21486,
+    21585,
+    21684,
+    21783,
+    21882
+  ],
+  "methods": [
+    "cem",
+    "mpc1"
+  ],
+  "model_horizon": 5,
+  "execute_chunks": {
+    "cem": 5,
+    "mpc1": 1
+  },
+  "maximum_chunks": 15,
+  "frameskip": 5,
+  "gain": 1.0,
+  "cem_samples": 32,
+  "cem_iterations": 4,
+  "cem_elites": 8,
+  "hybrid_cem_iterations": 2,
+  "hybrid_prox_iterations": 10,
+  "prox_lr": 10.0,
+  "prox_effort": 0.001,
+  "prox_smooth": 0.01,
+  "success_threshold": 4.5,
+  "selection": "Fresh goals selected before evaluation, after the five-case feedback pilot; no retuning. Same action cap, more planning calls for mpc1. Also report success at any model-chunk boundary to check stopping-frequency effects."
+}
