@@ -195,3 +195,34 @@ figures visualize existing measurements; they do not add experimental runs.
 For figures placed inside individual subsections of a two-column paper, run
 `python -m benchmarks.plot_report --column`. This stacks each pair of panels
 and writes separate `*_column.pdf` and `*_column.png` files with readable labels.
+
+## Lookahead and planning time
+
+The lookahead sweep measures 5, 15, 25, and 40 physical actions of lookahead
+on the same 20 fresh goals. All settings execute five actions before
+replanning, use the same CEM settings, and allow at most 75 executed actions.
+The protocol is saved before evaluation, and the order of horizons rotates
+across goals. No parameters are changed based on the outcomes.
+
+```bash
+PYTORCH_ENABLE_MPS_FALLBACK=1 python -m benchmarks.lookahead_sweep \
+  --assets /path/to/released/assets \
+  --output demo_outputs/lookahead --episodes 20 --device mps
+```
+
+Completed episodes are saved immediately in `runs.json`. Rerunning with the
+same output folder and protocol resumes the unfinished seed/horizon pairs.
+The released assets are the same as those used by `wall_control`.
+
+Timing includes observation encoding and CEM optimization, with GPU
+synchronization and warmup. Simulator stepping and GIF generation are
+excluded. This sweep uses PyTorch 2.6 on an Apple M2 Pro, with CPU fallback
+for image resizing. Compare timings within this sweep, since earlier
+experiments used a different software environment.
+
+After all 80 episodes complete, copy `protocol.json` and `runs.json` to
+`results/lookahead_protocol.json` and `results/lookahead_runs.json`, then run
+`python -m benchmarks.plot_lookahead`. The plot compares success with both
+lookahead length and mean total planning time per episode. Lines connect
+measured settings in horizon order. Candidate count stays fixed, while
+longer model rollouts require more work per candidate.
