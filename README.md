@@ -160,6 +160,13 @@ python plan.py --config-name plan_wall.yaml model_name=wall
 
 Planning logs and visualizations can be found in `./plan_outputs`.
 
+## Minimal MPC experiments in this fork
+
+[CPU examples](examples/README.md) illustrate feedback and redundant encoding.
+[Pretrained Wall experiments](benchmarks/README.md) compare CEM, move blocking,
+and proximal-gradient refinement using the released checkpoint, with no training.
+Measured results are saved under `benchmarks/results`.
+
 
 ## Citation
 
