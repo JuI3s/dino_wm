@@ -22,3 +22,16 @@ queries. CPU is supported; MPS timing depends on the hardware.
 
 This runner also exposes feedback and uncached modes for later comparisons.
 Pretrained measurements are introduced in subsequent review commits.
+
+## Saved optimizer and caching outcomes
+
+On 20 held-out goals, CEM succeeds on 14, move-blocked CEM on 12, and
+CEM + proximal refinement on 11. Neither variant improves overall success.
+Mean total planning times are 4.68, 5.39, and 4.59 seconds respectively.
+
+On 8 paired goals, caching reduces mean per-plan time from 2.618 to 2.172
+seconds (17.0%). Recorded actions and simulator paths match in the original
+paired comparison. Per-case metrics, summary statistics, the environment
+manifest, aggregate figure, and an explicitly selected illustrative GIF are
+saved under `results/`. Large raw trajectories remain in ignored demo outputs.
+`python -m benchmarks.summarize_wall` requires those original raw outputs.
