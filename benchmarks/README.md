@@ -191,3 +191,7 @@ trajectories are needed. Each figure is saved as a vector PDF and a 250-dpi PNG.
 The two 20-goal evaluation sets are kept separate. The plot generator checks
 saved sample sizes, success counts, and timing means before plotting. These
 figures visualize existing measurements; they do not add experimental runs.
+
+For figures placed inside individual subsections of a two-column paper, run
+`python -m benchmarks.plot_report --column`. This stacks each pair of panels
+and writes separate `*_column.pdf` and `*_column.png` files with readable labels.

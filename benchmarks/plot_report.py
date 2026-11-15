@@ -10,9 +10,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 ROOT = Path(__file__).resolve().parent / 'results'
 OUT = ROOT / 'report_figures'
+COLUMN = False
 COLORS = ['#426b8c', '#b68129', '#24806b']
 def load(name): return json.loads((ROOT/name).read_text())
 def finish(fig, axes, name):
+    if COLUMN: name += '_column'
     for ax in axes:
         ax.spines[['top','right']].set_visible(False)
         ax.grid(axis='y',color='#e0e4e7',linewidth=.5)
@@ -33,7 +35,7 @@ def main():
             r=[x for x in runs[key] if x['method']==m]
             assert len(r)==stats[m]['n'] and sum(x['success'] for x in r)==stats[m]['successes']
             assert np.isclose(np.mean([x['planning_s'] for x in r]),stats[m]['mean_planning_s'])
-    fig,ax=plt.subplots(1,2,figsize=(7,2.05),layout='constrained')
+    fig,ax=plt.subplots(2 if COLUMN else 1,1 if COLUMN else 2,figsize=(3.35,3.6) if COLUMN else (7,2.05),layout='constrained')
     methods=('cem','mpc1'); labels=['Every 5 chunks','Every 1 chunk']
     bars(ax[0],[100*feedback[m]['successes']/feedback[m]['n'] for m in methods],labels,[f"{feedback[m]['successes']}/20" for m in methods],[COLORS[0],COLORS[2]])
     ax[0].set(ylabel='Success (%)',ylim=(0,103),title='More feedback: +25 percentage points')
@@ -45,7 +47,7 @@ def main():
     assert set(pairs['cem'])==set(pairs['uncached']) and len(pairs['cem'])==8
     seeds=sorted(pairs['cem']); u=np.array([pairs['uncached'][s] for s in seeds]); c=np.array([pairs['cem'][s] for s in seeds])
     assert np.isclose(u.mean(),summary['cache']['uncached_mean_s']) and np.isclose(c.mean(),summary['cache']['cached_mean_s'])
-    fig,ax=plt.subplots(1,2,figsize=(7,2.05),layout='constrained')
+    fig,ax=plt.subplots(2 if COLUMN else 1,1 if COLUMN else 2,figsize=(3.35,3.6) if COLUMN else (7,2.05),layout='constrained')
     for a,b in zip(u,c):ax[0].plot([0,1],[a,b],color=COLORS[0],alpha=.4,marker='o',markersize=3,linewidth=.8)
     ax[0].plot([0,1],[u.mean(),c.mean()],color=COLORS[2],marker='D',linewidth=2,label='Mean')
     ax[0].set_xticks([0,1],['Uncached','Cached']);ax[0].legend(frameon=False,fontsize=7)
@@ -53,7 +55,7 @@ def main():
     bars(ax[1],[u.mean(),c.mean()],['Uncached','Cached'],[f'{u.mean():.3f} s',f'{c.mean():.3f} s'],[COLORS[0],COLORS[2]])
     ax[1].set(ylabel='Mean planning time (s/plan)',ylim=(0,3.25),title='17.0% less planning time')
     finish(fig,ax,'caching_pairs')
-    fig,ax=plt.subplots(1,2,figsize=(7,2.05),layout='constrained')
+    fig,ax=plt.subplots(2 if COLUMN else 1,1 if COLUMN else 2,figsize=(3.35,3.6) if COLUMN else (7,2.05),layout='constrained')
     methods=('cem','blocked_cem','hybrid');labels=['CEM','Move-blocked','CEM + proximal']
     bars(ax[0],[100*summary[m]['successes']/summary[m]['n'] for m in methods],labels,[f"{summary[m]['successes']}/20" for m in methods],COLORS)
     ax[0].set(ylabel='Success (%)',ylim=(0,100),title='Neither variant improves success')
@@ -67,4 +69,9 @@ def main():
     ax[1].set_xticks([0,1],labels[1:]);ax[1].set(ylabel='Distance minus paired CEM',title='All 20 cases; lower is better')
     finish(fig,ax,'optimizer_comparison')
     print('Generated three PDF/PNG pairs:', OUT)
-if __name__=='__main__': main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--column',action='store_true',help='Stack panels for a two-column paper')
+    COLUMN=parser.parse_args().column
+    main()
