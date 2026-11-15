@@ -175,3 +175,19 @@ motivates structured sampling but its full algorithm is not implemented here.
 [Proximal gradient](https://web.stanford.edu/~boyd/papers/prox_algs.html) handles
 the quadratic action penalties. The experiment asks whether these choices help
 the visual planning setup in [DINO-WM](https://arxiv.org/abs/2411.04983).
+
+## Figures for the course report
+
+Run `python -m benchmarks.plot_report` to regenerate three figure pairs in
+`results/report_figures/` from the versioned JSON metrics. Only NumPy and
+Matplotlib are required; no checkpoint, simulator, GPU, or ignored raw
+trajectories are needed. Each figure is saved as a vector PDF and a 250-dpi PNG.
+
+- `feedback_tradeoff`: success and total inference time on 20 fresh paired goals.
+- `caching_pairs`: all eight paired timings and their means.
+- `optimizer_comparison`: held-out success and every per-goal distance change
+  relative to CEM, including regressions. Black marks indicate mean changes.
+
+The two 20-goal evaluation sets are kept separate. The plot generator checks
+saved sample sizes, success counts, and timing means before plotting. These
+figures visualize existing measurements; they do not add experimental runs.
