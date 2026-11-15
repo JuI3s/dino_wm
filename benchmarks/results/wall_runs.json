@@ -3861,5 +3861,2371 @@
         }
       ]
     }
+  ],
+  "feedback_pilot": [
+    {
+      "method": "cem",
+      "seed": 1,
+      "start": [
+        51.50990578064728,
+        7.405627241013369
+      ],
+      "goal": [
+        14.989800485586848,
+        22.27476257348652
+      ],
+      "success": true,
+      "distance": 3.579526608302319,
+      "chunks": 10,
+      "planning_s": 21.272065249999287,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 36.95411003227688,
+          "planning_s": 2.1251874589943327,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 26.28974558951744,
+          "planning_s": 2.101315458974568,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 20.33420958775815,
+          "planning_s": 2.1130567500076722,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 19.753433388351663,
+          "planning_s": 2.107631749997381,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 10.737163423179707,
+          "planning_s": 2.11897866599611,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 8.2792893394766,
+          "planning_s": 2.224027666001348,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 9.081302045382971,
+          "planning_s": 2.120864124997752,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 7.121189391291613,
+          "planning_s": 2.1222403749998193,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 9,
+          "distance": 5.368526445837386,
+          "planning_s": 2.1166678330046125,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 3.579526608302319,
+          "planning_s": 2.122095167025691,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 100,
+      "start": [
+        43.46632280870709,
+        28.28626546485735
+      ],
+      "goal": [
+        17.289969940595572,
+        48.962985710139264
+      ],
+      "success": true,
+      "distance": 0.242384443893637,
+      "chunks": 4,
+      "planning_s": 8.739732832997106,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 25.50225925750811,
+          "planning_s": 2.1337512499885634,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 20.788105944325924,
+          "planning_s": 2.1547792910132557,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 12.193186228225384,
+          "planning_s": 2.3399837499891873,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 0.242384443893637,
+          "planning_s": 2.1112185420060996,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 199,
+      "start": [
+        56.273114982805076,
+        27.07531114686832
+      ],
+      "goal": [
+        19.317208842341454,
+        48.93230801027176
+      ],
+      "success": true,
+      "distance": 3.1001531771444735,
+      "chunks": 9,
+      "planning_s": 19.471626959042624,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 39.01180237168564,
+          "planning_s": 2.1275496250018477,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 28.41799388480461,
+          "planning_s": 2.1545254169905093,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 19.612826278953595,
+          "planning_s": 2.1446144170186017,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 18.418056205614857,
+          "planning_s": 2.2472004590090364,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 6.469624168429066,
+          "planning_s": 2.2320489170087967,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 6.408193478695569,
+          "planning_s": 2.165367999987211,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 4.912389980209963,
+          "planning_s": 2.1595501250121742,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 7.244945351956978,
+          "planning_s": 2.1133139580197167,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 9,
+          "distance": 3.1001531771444735,
+          "planning_s": 2.12745604099473,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 298,
+      "start": [
+        48.798093784304854,
+        42.18075415554906
+      ],
+      "goal": [
+        19.916125182260778,
+        18.31858289607132
+      ],
+      "success": true,
+      "distance": 4.025486002144899,
+      "chunks": 7,
+      "planning_s": 14.98529308399884,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 34.590687446669676,
+          "planning_s": 2.1480181670049205,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 24.226345105874245,
+          "planning_s": 2.1253755420038942,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 15.520816412832449,
+          "planning_s": 2.176778417022433,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 6.3300356896125765,
+          "planning_s": 2.128315207984997,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 8.440272398421268,
+          "planning_s": 2.121586291992571,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 5.386799126542739,
+          "planning_s": 2.1371127080055885,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 4.025486002144899,
+          "planning_s": 2.1481067499844357,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 397,
+      "start": [
+        11.264234360184522,
+        21.33147248586068
+      ],
+      "goal": [
+        40.685593693979044,
+        40.62760845845197
+      ],
+      "success": true,
+      "distance": 2.0979882875251863,
+      "chunks": 8,
+      "planning_s": 17.054637293011183,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 31.384236458835655,
+          "planning_s": 2.169609375006985,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 22.53961963356218,
+          "planning_s": 2.1975608750071842,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 16.132997339103735,
+          "planning_s": 2.1449770420149434,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 10.910223412288339,
+          "planning_s": 2.1178605419991072,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 6.930255727072075,
+          "planning_s": 2.101316208980279,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 5.345975658489493,
+          "planning_s": 2.1032798329833895,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 5.477019271445694,
+          "planning_s": 2.1100167090189643,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 2.0979882875251863,
+          "planning_s": 2.1100167080003303,
+          "predicted_objective": null
+        }
+      ]
+    }
+  ],
+  "feedback": [
+    {
+      "method": "cem",
+      "seed": 20001,
+      "start": [
+        43.059049939302234,
+        51.418939922813905
+      ],
+      "goal": [
+        21.635671240078235,
+        34.294884890421805
+      ],
+      "success": true,
+      "distance": 2.317232497633095,
+      "chunks": 10,
+      "planning_s": 4.223044040991226,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 13.804884181427642,
+          "planning_s": 2.1193811249977443,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 2.317232497633095,
+          "planning_s": 2.103662915993482,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20001,
+      "start": [
+        43.059049939302234,
+        51.418939922813905
+      ],
+      "goal": [
+        21.635671240078235,
+        34.294884890421805
+      ],
+      "success": true,
+      "distance": 1.7131271733705598,
+      "chunks": 8,
+      "planning_s": 16.88764270802494,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 19.191188474496585,
+          "planning_s": 2.1442760410136543,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 14.922306890898534,
+          "planning_s": 2.118758666998474,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 11.938494170871422,
+          "planning_s": 2.0996092910063453,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 10.368303459312457,
+          "planning_s": 2.100227667018771,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 15.361960668591705,
+          "planning_s": 2.11960266699316,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 8.4338596926842,
+          "planning_s": 2.1097372499934863,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 5.757140138262905,
+          "planning_s": 2.097470458014868,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 1.7131271733705598,
+          "planning_s": 2.0979606669861823,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20100,
+      "start": [
+        47.984762883368205,
+        15.668489759904844
+      ],
+      "goal": [
+        17.49019759295577,
+        26.629075940630216
+      ],
+      "success": true,
+      "distance": 2.625607600403603,
+      "chunks": 10,
+      "planning_s": 4.182215167005779,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 18.62092621476266,
+          "planning_s": 2.097328584000934,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 2.625607600403603,
+          "planning_s": 2.0848865830048453,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20100,
+      "start": [
+        47.984762883368205,
+        15.668489759904844
+      ],
+      "goal": [
+        17.49019759295577,
+        26.629075940630216
+      ],
+      "success": true,
+      "distance": 1.7073002501069965,
+      "chunks": 8,
+      "planning_s": 17.140159707982093,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 27.00082897083883,
+          "planning_s": 2.092846291983733,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 21.71149856447778,
+          "planning_s": 2.103018499998143,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 20.227777794629752,
+          "planning_s": 2.1441515829938,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 18.440896724731488,
+          "planning_s": 2.1036540410132147,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 5.970672544692477,
+          "planning_s": 2.113444332993822,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 4.904699833427162,
+          "planning_s": 2.10759549998329,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 5.986518429228291,
+          "planning_s": 2.154548334015999,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 1.7073002501069965,
+          "planning_s": 2.3209011250000913,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20199,
+      "start": [
+        55.13228993590064,
+        31.58863086490267
+      ],
+      "goal": [
+        10.635547986015785,
+        52.04605764238672
+      ],
+      "success": false,
+      "distance": 24.88965915575432,
+      "chunks": 15,
+      "planning_s": 6.403397001005942,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 24.888980715992343,
+          "planning_s": 2.148980833007954,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 25.554602715963668,
+          "planning_s": 2.1300018340116367,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 24.88965915575432,
+          "planning_s": 2.1244143339863513,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20199,
+      "start": [
+        55.13228993590064,
+        31.58863086490267
+      ],
+      "goal": [
+        10.635547986015785,
+        52.04605764238672
+      ],
+      "success": false,
+      "distance": 24.916964128952905,
+      "chunks": 15,
+      "planning_s": 32.2248521259753,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 39.04231005517116,
+          "planning_s": 2.218225916993106,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 29.092736783885936,
+          "planning_s": 2.148977333010407,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 27.61256940135892,
+          "planning_s": 2.1604854589968454,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 25.596609257866834,
+          "planning_s": 2.2183337080059573,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 24.800882048296856,
+          "planning_s": 2.181086124997819,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 27.19245107695618,
+          "planning_s": 2.243019749992527,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 29.387855405516994,
+          "planning_s": 2.1422789999924134,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 26.41135208720126,
+          "planning_s": 2.1443500419845805,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 9,
+          "distance": 28.257136974117945,
+          "planning_s": 2.123108542000409,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 27.289124194010896,
+          "planning_s": 2.113599874981446,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 11,
+          "distance": 27.654853091820595,
+          "planning_s": 2.117678790993523,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 12,
+          "distance": 27.877235782583274,
+          "planning_s": 2.1035528750217054,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 13,
+          "distance": 24.96006123093979,
+          "planning_s": 2.1009338749863673,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 14,
+          "distance": 30.765865166206765,
+          "planning_s": 2.1027592919999734,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 24.916964128952905,
+          "planning_s": 2.1064615420182236,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20298,
+      "start": [
+        18.195221791009978,
+        18.11618359388404
+      ],
+      "goal": [
+        53.77430768810112,
+        55.30093705178489
+      ],
+      "success": true,
+      "distance": 4.201279712013371,
+      "chunks": 10,
+      "planning_s": 4.216492832987569,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 27.68728608186486,
+          "planning_s": 2.1208014159929007,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 4.201279712013371,
+          "planning_s": 2.0956914169946685,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20298,
+      "start": [
+        18.195221791009978,
+        18.11618359388404
+      ],
+      "goal": [
+        53.77430768810112,
+        55.30093705178489
+      ],
+      "success": true,
+      "distance": 1.6049066154423304,
+      "chunks": 7,
+      "planning_s": 14.878619333001552,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 45.851553261659475,
+          "planning_s": 2.1129704999912065,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 35.8156761759376,
+          "planning_s": 2.103430582996225,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 24.885738341119776,
+          "planning_s": 2.1069486670021433,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 9.180380769122456,
+          "planning_s": 2.135084375011502,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 6.184868656009256,
+          "planning_s": 2.1802254999929573,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 7.485972626057096,
+          "planning_s": 2.1239657499827445,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 1.6049066154423304,
+          "planning_s": 2.1159939580247737,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20397,
+      "start": [
+        7.64810936010797,
+        38.84377229837864
+      ],
+      "goal": [
+        52.25593253453599,
+        19.530818617882428
+      ],
+      "success": true,
+      "distance": 0.5893928155803029,
+      "chunks": 10,
+      "planning_s": 4.284158041991759,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 20.397860673390337,
+          "planning_s": 2.1266803329926915,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 0.5893928155803029,
+          "planning_s": 2.1574777089990675,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20397,
+      "start": [
+        7.64810936010797,
+        38.84377229837864
+      ],
+      "goal": [
+        52.25593253453599,
+        19.530818617882428
+      ],
+      "success": true,
+      "distance": 3.257559570951723,
+      "chunks": 5,
+      "planning_s": 11.176971167966258,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 45.346750255212804,
+          "planning_s": 2.465249667002354,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 33.39002433309142,
+          "planning_s": 2.1911275829770602,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 21.393853010907197,
+          "planning_s": 2.1553539999877103,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 11.43820190611255,
+          "planning_s": 2.2108352089999244,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 3.257559570951723,
+          "planning_s": 2.154404708999209,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20496,
+      "start": [
+        43.95143682963629,
+        18.823388861650333
+      ],
+      "goal": [
+        23.546043892112213,
+        48.64760004227544
+      ],
+      "success": true,
+      "distance": 0.9826203890597711,
+      "chunks": 10,
+      "planning_s": 4.297749666991876,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 6.831750190925722,
+          "planning_s": 2.122137541999109,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 0.9826203890597711,
+          "planning_s": 2.1756121249927673,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20496,
+      "start": [
+        43.95143682963629,
+        18.823388861650333
+      ],
+      "goal": [
+        23.546043892112213,
+        48.64760004227544
+      ],
+      "success": true,
+      "distance": 0.7702828541028884,
+      "chunks": 7,
+      "planning_s": 14.835315082949819,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 30.19019155024858,
+          "planning_s": 2.138127624988556,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 21.839704422093074,
+          "planning_s": 2.115080166986445,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 18.44633749023645,
+          "planning_s": 2.104091499990318,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 12.279795416201532,
+          "planning_s": 2.131884165981319,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 7.745257188484508,
+          "planning_s": 2.112329875002615,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 8.619832419246954,
+          "planning_s": 2.10925291699823,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 0.7702828541028884,
+          "planning_s": 2.1245488330023363,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20595,
+      "start": [
+        51.59166925698672,
+        39.39696861342248
+      ],
+      "goal": [
+        18.35699548051418,
+        33.991962601710334
+      ],
+      "success": true,
+      "distance": 1.3152042683364162,
+      "chunks": 15,
+      "planning_s": 6.49786612499156,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 18.171803829248184,
+          "planning_s": 2.1863178329949733,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 6.39782825118789,
+          "planning_s": 2.159322749997955,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 1.3152042683364162,
+          "planning_s": 2.1522255419986323,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20595,
+      "start": [
+        51.59166925698672,
+        39.39696861342248
+      ],
+      "goal": [
+        18.35699548051418,
+        33.991962601710334
+      ],
+      "success": true,
+      "distance": 3.8654024475138375,
+      "chunks": 4,
+      "planning_s": 8.72916124900803,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 28.816232865962267,
+          "planning_s": 2.3007919160008896,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 15.368563688862432,
+          "planning_s": 2.137030457990477,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 9.806386775282634,
+          "planning_s": 2.135794875008287,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 3.8654024475138375,
+          "planning_s": 2.1555440000083763,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20694,
+      "start": [
+        54.104189626826695,
+        44.87630975136434
+      ],
+      "goal": [
+        18.904528715767857,
+        40.87524892783826
+      ],
+      "success": true,
+      "distance": 1.1601734819763423,
+      "chunks": 15,
+      "planning_s": 6.399585208011558,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 16.59583245802774,
+          "planning_s": 2.165959792007925,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 11.62400365680351,
+          "planning_s": 2.1175927500007674,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 1.1601734819763423,
+          "planning_s": 2.116032666002866,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20694,
+      "start": [
+        54.104189626826695,
+        44.87630975136434
+      ],
+      "goal": [
+        18.904528715767857,
+        40.87524892783826
+      ],
+      "success": true,
+      "distance": 1.9156080315367607,
+      "chunks": 6,
+      "planning_s": 13.005915166955674,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 31.160890610700694,
+          "planning_s": 2.1127864999871235,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 25.937241674364895,
+          "planning_s": 2.1135876670014113,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 21.200781083630286,
+          "planning_s": 2.136094999994384,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 14.747483317764827,
+          "planning_s": 2.1761635419970844,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 5.373884826130082,
+          "planning_s": 2.2420959169976413,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 1.9156080315367607,
+          "planning_s": 2.2251865409780294,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20793,
+      "start": [
+        47.3717461152104,
+        21.83202236660978
+      ],
+      "goal": [
+        24.162199104903852,
+        47.061132262565906
+      ],
+      "success": false,
+      "distance": 11.350054071211225,
+      "chunks": 15,
+      "planning_s": 6.904993042000569,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 11.405076760134074,
+          "planning_s": 2.1675302920048125,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 11.074111699622154,
+          "planning_s": 2.2013423749885987,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 11.350054071211225,
+          "planning_s": 2.536120375007158,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20793,
+      "start": [
+        47.3717461152104,
+        21.83202236660978
+      ],
+      "goal": [
+        24.162199104903852,
+        47.061132262565906
+      ],
+      "success": true,
+      "distance": 4.161941327575886,
+      "chunks": 6,
+      "planning_s": 13.263645539991558,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 27.166517389327684,
+          "planning_s": 2.3635118750098627,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 17.22006970782535,
+          "planning_s": 2.233967375010252,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 15.861059020818873,
+          "planning_s": 2.184154791000765,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 13.115578785007628,
+          "planning_s": 2.1360264999966603,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 11.877776726893964,
+          "planning_s": 2.1526523329957854,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 4.161941327575886,
+          "planning_s": 2.1933326659782324,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20892,
+      "start": [
+        47.809201507139164,
+        52.87032003565107
+      ],
+      "goal": [
+        17.75688300844803,
+        38.321656234074666
+      ],
+      "success": true,
+      "distance": 1.8875269509877262,
+      "chunks": 15,
+      "planning_s": 6.421692500996869,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 17.752380864454462,
+          "planning_s": 2.1575212920142803,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 8.421102661160518,
+          "planning_s": 2.1452837089891545,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 1.8875269509877262,
+          "planning_s": 2.118887499993434,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20892,
+      "start": [
+        47.809201507139164,
+        52.87032003565107
+      ],
+      "goal": [
+        17.75688300844803,
+        38.321656234074666
+      ],
+      "success": true,
+      "distance": 3.1129535227480654,
+      "chunks": 6,
+      "planning_s": 13.520650166028645,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 30.735335611849493,
+          "planning_s": 2.1191671669948846,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 23.691016871368458,
+          "planning_s": 2.2647860830184072,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 22.781305030959857,
+          "planning_s": 2.3790770409977995,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 14.283116936348751,
+          "planning_s": 2.2150893330108374,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 8.434324786197317,
+          "planning_s": 2.2383842499984894,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 3.1129535227480654,
+          "planning_s": 2.3041462920082267,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 20991,
+      "start": [
+        12.877648449343784,
+        43.184058275374134
+      ],
+      "goal": [
+        49.00054923539694,
+        51.40045064316942
+      ],
+      "success": false,
+      "distance": 20.698647368480398,
+      "chunks": 15,
+      "planning_s": 7.018884958000854,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 20.833839015643346,
+          "planning_s": 2.3366678330057766,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 20.611780769755896,
+          "planning_s": 2.350356582988752,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 20.698647368480398,
+          "planning_s": 2.331860542006325,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 20991,
+      "start": [
+        12.877648449343784,
+        43.184058275374134
+      ],
+      "goal": [
+        49.00054923539694,
+        51.40045064316942
+      ],
+      "success": false,
+      "distance": 20.893134320702597,
+      "chunks": 15,
+      "planning_s": 34.83044404198881,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 33.801915999487754,
+          "planning_s": 2.225616708979942,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 20.903034013352325,
+          "planning_s": 2.244150666985661,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 20.677936765767207,
+          "planning_s": 2.251584833022207,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 20.638098808755696,
+          "planning_s": 2.2406838329916354,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 20.666107003352348,
+          "planning_s": 2.294048042007489,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 20.528059100417117,
+          "planning_s": 2.3366988750058226,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 21.03832221356889,
+          "planning_s": 2.3345218330214266,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 21.527226261188652,
+          "planning_s": 2.297241291991668,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 9,
+          "distance": 20.844087376986966,
+          "planning_s": 2.309821834001923,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 23.255596152824694,
+          "planning_s": 2.297309832996689,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 11,
+          "distance": 20.80493741340121,
+          "planning_s": 2.2507605830032844,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 12,
+          "distance": 20.813929952500253,
+          "planning_s": 2.3670726249984,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 13,
+          "distance": 20.600932168624148,
+          "planning_s": 2.4157399579999037,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 14,
+          "distance": 22.219887815518298,
+          "planning_s": 2.419724082981702,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 20.893134320702597,
+          "planning_s": 2.5454690420010593,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21090,
+      "start": [
+        22.677342520602167,
+        29.440282980430553
+      ],
+      "goal": [
+        41.7539856191921,
+        16.042484079552715
+      ],
+      "success": true,
+      "distance": 3.0643532772458455,
+      "chunks": 5,
+      "planning_s": 2.312792500015348,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 3.0643532772458455,
+          "planning_s": 2.312792500015348,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21090,
+      "start": [
+        22.677342520602167,
+        29.440282980430553
+      ],
+      "goal": [
+        41.7539856191921,
+        16.042484079552715
+      ],
+      "success": true,
+      "distance": 3.3003964632727656,
+      "chunks": 4,
+      "planning_s": 9.88987100002123,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 16.862419703962967,
+          "planning_s": 2.3687267919885926,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 13.157291192888437,
+          "planning_s": 2.4915994580078404,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 8.917933003652367,
+          "planning_s": 2.5316078750183806,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 3.3003964632727656,
+          "planning_s": 2.497936875006417,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21189,
+      "start": [
+        45.147549050934614,
+        22.808589537586002
+      ],
+      "goal": [
+        15.60236709775993,
+        10.33024174654238
+      ],
+      "success": false,
+      "distance": 21.51075164771067,
+      "chunks": 15,
+      "planning_s": 6.95080262501142,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 20.880060058785812,
+          "planning_s": 2.3166414580191486,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 20.75377216402932,
+          "planning_s": 2.2862138749915175,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 21.51075164771067,
+          "planning_s": 2.347947292000754,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21189,
+      "start": [
+        45.147549050934614,
+        22.808589537586002
+      ],
+      "goal": [
+        15.60236709775993,
+        10.33024174654238
+      ],
+      "success": false,
+      "distance": 22.444985094776296,
+      "chunks": 15,
+      "planning_s": 33.09933054106659,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 29.28120770848697,
+          "planning_s": 2.253642542025773,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 20.30213264302176,
+          "planning_s": 2.3067476660071407,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 20.736511786310476,
+          "planning_s": 2.332536625006469,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 20.670386582380832,
+          "planning_s": 2.255603582976619,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 21.418999139468493,
+          "planning_s": 2.1900767080078367,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 27.12582790976183,
+          "planning_s": 2.1653718749876134,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 19.970100367410065,
+          "planning_s": 2.157526000024518,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 22.315237287186267,
+          "planning_s": 2.144849708012771,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 9,
+          "distance": 22.165521632197823,
+          "planning_s": 2.1303850000258535,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 21.390159669237093,
+          "planning_s": 2.1394425420148764,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 11,
+          "distance": 21.810597893224525,
+          "planning_s": 2.173311749997083,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 12,
+          "distance": 23.65833587306984,
+          "planning_s": 2.201351583993528,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 13,
+          "distance": 20.73064587371144,
+          "planning_s": 2.1780652499874122,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 14,
+          "distance": 21.9745279847034,
+          "planning_s": 2.2669307499891147,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 22.444985094776296,
+          "planning_s": 2.2034889580099843,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21288,
+      "start": [
+        18.832708128540276,
+        16.73757443440778
+      ],
+      "goal": [
+        49.700620164134655,
+        44.895686156408836
+      ],
+      "success": true,
+      "distance": 1.5059127340012424,
+      "chunks": 10,
+      "planning_s": 4.236209708004026,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 14.941714876439361,
+          "planning_s": 2.1194212910195347,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 1.5059127340012424,
+          "planning_s": 2.116788416984491,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21288,
+      "start": [
+        18.832708128540276,
+        16.73757443440778
+      ],
+      "goal": [
+        49.700620164134655,
+        44.895686156408836
+      ],
+      "success": true,
+      "distance": 3.5150531555852096,
+      "chunks": 10,
+      "planning_s": 21.31141437398037,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 36.286110227053406,
+          "planning_s": 2.112762249977095,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 24.74283977003555,
+          "planning_s": 2.114143500017235,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 18.803731023399447,
+          "planning_s": 2.1119516250037123,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 16.452516073709656,
+          "planning_s": 2.111066124984063,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 13.790033099274803,
+          "planning_s": 2.1199668330082204,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 5.908524645851112,
+          "planning_s": 2.1151751250145026,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 5.273583806014547,
+          "planning_s": 2.113347332982812,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 5.6164251881859295,
+          "planning_s": 2.105162541993195,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 9,
+          "distance": 7.680022858332201,
+          "planning_s": 2.1618115000019316,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 3.5150531555852096,
+          "planning_s": 2.246027540997602,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21387,
+      "start": [
+        14.715120022218393,
+        34.79936467135953
+      ],
+      "goal": [
+        46.34048938840923,
+        51.742733701527634
+      ],
+      "success": false,
+      "distance": 17.959171763411742,
+      "chunks": 15,
+      "planning_s": 6.55922916700365,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 18.165701221245442,
+          "planning_s": 2.3286757500027306,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 18.409874401522533,
+          "planning_s": 2.113558874989394,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 17.959171763411742,
+          "planning_s": 2.1169945420115255,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21387,
+      "start": [
+        14.715120022218393,
+        34.79936467135953
+      ],
+      "goal": [
+        46.34048938840923,
+        51.742733701527634
+      ],
+      "success": true,
+      "distance": 3.3052871613781627,
+      "chunks": 5,
+      "planning_s": 10.834497375995852,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 27.55309669345452,
+          "planning_s": 2.1257054999878164,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 24.819152751370567,
+          "planning_s": 2.2290711250097957,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 20.38927432342757,
+          "planning_s": 2.145058624999365,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 9.758489191628238,
+          "planning_s": 2.139178292010911,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 3.3052871613781627,
+          "planning_s": 2.1954838339879643,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21486,
+      "start": [
+        53.90653279561556,
+        36.84214729465693
+      ],
+      "goal": [
+        9.170293607850514,
+        44.37427048955939
+      ],
+      "success": false,
+      "distance": 26.887450849993627,
+      "chunks": 15,
+      "planning_s": 6.481482833012706,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 26.723688777545583,
+          "planning_s": 2.1535786250024103,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 26.40237995740721,
+          "planning_s": 2.1359473330085166,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 26.887450849993627,
+          "planning_s": 2.191956875001779,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21486,
+      "start": [
+        53.90653279561556,
+        36.84214729465693
+      ],
+      "goal": [
+        9.170293607850514,
+        44.37427048955939
+      ],
+      "success": true,
+      "distance": 4.07904067682287,
+      "chunks": 7,
+      "planning_s": 15.224641334003536,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 41.95273996788062,
+          "planning_s": 2.178217250009766,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 32.386064292179775,
+          "planning_s": 2.159470417012926,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 22.52429204335737,
+          "planning_s": 2.134280875005061,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 17.941893143464863,
+          "planning_s": 2.128499791986542,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 11.252099354517506,
+          "planning_s": 2.155772792000789,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 5.036942649253985,
+          "planning_s": 2.192379207990598,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 4.07904067682287,
+          "planning_s": 2.2760209999978542,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21585,
+      "start": [
+        9.070846470122792,
+        7.617807277988372
+      ],
+      "goal": [
+        40.506712394297644,
+        7.661891201552855
+      ],
+      "success": false,
+      "distance": 12.8541309923057,
+      "chunks": 15,
+      "planning_s": 6.862415666982997,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 12.238798357006978,
+          "planning_s": 2.310323999990942,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 13.013084917272135,
+          "planning_s": 2.2370546250022016,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 12.8541309923057,
+          "planning_s": 2.3150370419898536,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21585,
+      "start": [
+        9.070846470122792,
+        7.617807277988372
+      ],
+      "goal": [
+        40.506712394297644,
+        7.661891201552855
+      ],
+      "success": false,
+      "distance": 16.53730962302028,
+      "chunks": 15,
+      "planning_s": 32.745422833017074,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 23.017834115114017,
+          "planning_s": 2.2677198750025127,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 15.414906018612276,
+          "planning_s": 2.26082641701214,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 13.29802684179678,
+          "planning_s": 2.2794173340080306,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 15.797710723632266,
+          "planning_s": 2.23146483299206,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 12.036757535485327,
+          "planning_s": 2.142717666021781,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 12.138432057119998,
+          "planning_s": 2.132322000019485,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 12.369936298998738,
+          "planning_s": 2.1590800829872023,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 8,
+          "distance": 13.432045679885203,
+          "planning_s": 2.188947124988772,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 9,
+          "distance": 12.029892542911536,
+          "planning_s": 2.145790999988094,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 13.031115606114799,
+          "planning_s": 2.1790902499924414,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 11,
+          "distance": 13.516396384366523,
+          "planning_s": 2.1425431660027243,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 12,
+          "distance": 13.220550481865516,
+          "planning_s": 2.122541958000511,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 13,
+          "distance": 13.401100184772432,
+          "planning_s": 2.1088973750011064,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 14,
+          "distance": 12.009793346872634,
+          "planning_s": 2.1913024169916753,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 16.53730962302028,
+          "planning_s": 2.1927613340085372,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21684,
+      "start": [
+        17.9332340247557,
+        31.85166456463677
+      ],
+      "goal": [
+        43.87520516768804,
+        44.98701759429537
+      ],
+      "success": false,
+      "distance": 15.389306802041508,
+      "chunks": 15,
+      "planning_s": 6.436211499996716,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 15.375767441808224,
+          "planning_s": 2.1652735829993617,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 17.31839191350076,
+          "planning_s": 2.1375606670044363,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 15.389306802041508,
+          "planning_s": 2.1333772499929182,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21684,
+      "start": [
+        17.9332340247557,
+        31.85166456463677
+      ],
+      "goal": [
+        43.87520516768804,
+        44.98701759429537
+      ],
+      "success": true,
+      "distance": 1.303776172168169,
+      "chunks": 6,
+      "planning_s": 13.041289291955763,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 25.869854026101,
+          "planning_s": 2.157781833986519,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 20.413484216358203,
+          "planning_s": 2.171583708986873,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 16.638673710476578,
+          "planning_s": 2.1645485000044573,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 13.98696116262083,
+          "planning_s": 2.3032269999966957,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 7.806414812076755,
+          "planning_s": 2.123891832976369,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 1.303776172168169,
+          "planning_s": 2.1202564160048496,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21783,
+      "start": [
+        46.51558795409973,
+        31.09102959795324
+      ],
+      "goal": [
+        9.022712277845525,
+        23.703617765027985
+      ],
+      "success": true,
+      "distance": 1.159030846643761,
+      "chunks": 10,
+      "planning_s": 4.3905369579733815,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 8.447928895553403,
+          "planning_s": 2.179549666994717,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 1.159030846643761,
+          "planning_s": 2.2109872909786645,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21783,
+      "start": [
+        46.51558795409973,
+        31.09102959795324
+      ],
+      "goal": [
+        9.022712277845525,
+        23.703617765027985
+      ],
+      "success": true,
+      "distance": 1.8351208780699615,
+      "chunks": 7,
+      "planning_s": 15.032119959010743,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 32.203692960513195,
+          "planning_s": 2.1244919169985224,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 23.709216309442027,
+          "planning_s": 2.150398583005881,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 14.629540291704618,
+          "planning_s": 2.1488184590125456,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 4.904881913129185,
+          "planning_s": 2.1423273330146912,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 6.900524759078375,
+          "planning_s": 2.134563833998982,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 9.10788700056314,
+          "planning_s": 2.147910750005394,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 1.8351208780699615,
+          "planning_s": 2.1836090829747263,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "cem",
+      "seed": 21882,
+      "start": [
+        15.695333022563954,
+        20.704933994668707
+      ],
+      "goal": [
+        56.350015229976506,
+        13.646416795972975
+      ],
+      "success": false,
+      "distance": 17.97388892259229,
+      "chunks": 15,
+      "planning_s": 6.524805248976918,
+      "execute_chunks": 5,
+      "history": [
+        {
+          "chunks": 5,
+          "distance": 27.856073749833396,
+          "planning_s": 2.209595915977843,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 10,
+          "distance": 28.567896506293646,
+          "planning_s": 2.1567932910111267,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 15,
+          "distance": 17.97388892259229,
+          "planning_s": 2.158416041987948,
+          "predicted_objective": null
+        }
+      ]
+    },
+    {
+      "method": "mpc1",
+      "seed": 21882,
+      "start": [
+        15.695333022563954,
+        20.704933994668707
+      ],
+      "goal": [
+        56.350015229976506,
+        13.646416795972975
+      ],
+      "success": true,
+      "distance": 3.287200568021474,
+      "chunks": 7,
+      "planning_s": 14.851252875989303,
+      "execute_chunks": 1,
+      "history": [
+        {
+          "chunks": 1,
+          "distance": 35.20475139616332,
+          "planning_s": 2.129331624979386,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 2,
+          "distance": 27.86669769270616,
+          "planning_s": 2.1004545420000795,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 3,
+          "distance": 29.809807825606562,
+          "planning_s": 2.1004816660133656,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 4,
+          "distance": 28.979733631277128,
+          "planning_s": 2.1058504169923253,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 5,
+          "distance": 30.4640240419005,
+          "planning_s": 2.1510152090049814,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 6,
+          "distance": 22.604873086310313,
+          "planning_s": 2.1645402499998454,
+          "predicted_objective": null
+        },
+        {
+          "chunks": 7,
+          "distance": 3.287200568021474,
+          "planning_s": 2.0995791669993196,
+          "predicted_objective": null
+        }
+      ]
+    }
   ]
 }

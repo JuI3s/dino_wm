@@ -1,0 +1,23 @@
+{
+  "cem": {
+    "n": 20,
+    "successes": 11,
+    "any_chunk_successes": 11,
+    "mean_distance": 9.51606980736915,
+    "mean_planning_s": 5.580228239597636,
+    "mean_chunks": 12.75
+  },
+  "mpc1": {
+    "n": 20,
+    "successes": 16,
+    "any_chunk_successes": 16,
+    "mean_distance": 6.376367501805986,
+    "mean_planning_s": 17.826160793745657,
+    "mean_chunks": 8.15
+  },
+  "paired": {
+    "wins": 5,
+    "losses": 0
+  },
+  "illustrative_gif_seed": 20793
+}
