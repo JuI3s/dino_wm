@@ -406,6 +406,7 @@ def load_model(model_ckpt, train_cfg, num_action_repeat, device):
         num_proprio_repeat=train_cfg.num_proprio_repeat,
     )
     model.to(device)
+    model.eval()
     return model
 
 

@@ -22,6 +22,7 @@ class CEMPlanner(BasePlanner):
         wandb_run,
         logging_prefix="plan_0",
         log_filename="logs.json",
+        cache_obs=False,
         **kwargs,
     ):
         super().__init__(
@@ -40,6 +41,7 @@ class CEMPlanner(BasePlanner):
         self.opt_steps = opt_steps
         self.eval_every = eval_every
         self.logging_prefix = logging_prefix
+        self.cache_obs = cache_obs
 
     def init_mu_sigma(self, obs_0, actions=None):
         """
@@ -74,7 +76,15 @@ class CEMPlanner(BasePlanner):
         trans_obs_g = move_to_device(
             self.preprocessor.transform_obs(obs_g), self.device
         )
-        z_obs_g = self.wm.encode_obs(trans_obs_g)
+        # This cache lives for one plan() call: feedback must be re-encoded.
+        if self.cache_obs and self.wm.training:
+            raise ValueError("cache_obs requires wm.eval() for deterministic features")
+        with torch.no_grad():
+            z_obs_g = self.wm.encode_obs(trans_obs_g)
+            rollout_obs_0 = (
+                self.wm.encode_obs(trans_obs_0) if self.cache_obs else trans_obs_0
+            )
+        rollout = self.wm.rollout_from_latent if self.cache_obs else self.wm.rollout
 
         mu, sigma = self.init_mu_sigma(obs_0, actions)
         mu, sigma = mu.to(self.device), sigma.to(self.device)
@@ -88,7 +98,7 @@ class CEMPlanner(BasePlanner):
                     key: repeat(
                         arr[traj].unsqueeze(0), "1 ... -> n ...", n=self.num_samples
                     )
-                    for key, arr in trans_obs_0.items()
+                    for key, arr in rollout_obs_0.items()
                 }
                 cur_z_obs_g = {
                     key: repeat(
@@ -105,10 +115,7 @@ class CEMPlanner(BasePlanner):
                 )
                 action[0] = mu[traj]  # optional: make the first one mu itself
                 with torch.no_grad():
-                    i_z_obses, i_zs = self.wm.rollout(
-                        obs_0=cur_trans_obs_0,
-                        act=action,
-                    )
+                    i_z_obses, i_zs = rollout(cur_trans_obs_0, action)
 
                 loss = self.objective_fn(i_z_obses, cur_z_obs_g)
                 topk_idx = torch.argsort(loss)[: self.topk]
