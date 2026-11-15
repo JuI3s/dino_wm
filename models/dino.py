@@ -4,10 +4,10 @@ import torch.nn as nn
 torch.hub._validate_not_a_forked_repo=lambda a,b,c: True
 
 class DinoV2Encoder(nn.Module):
-    def __init__(self, name, feature_key):
+    def __init__(self, name, feature_key, repo_or_dir="facebookresearch/dinov2", source="github", pretrained=True):
         super().__init__()
         self.name = name
-        self.base_model = torch.hub.load("facebookresearch/dinov2", name)
+        self.base_model = torch.hub.load(repo_or_dir, name, source=source, pretrained=pretrained)
         self.feature_key = feature_key
         self.emb_dim = self.base_model.num_features
         if feature_key == "x_norm_patchtokens":
