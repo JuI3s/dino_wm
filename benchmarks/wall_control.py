@@ -129,7 +129,8 @@ def episode(wm, pre, frameskip, env_cfg, args, method, seed):
             smooth=args.smooth if method == 'prox' else 0, **common)
     else:
         planner = CEMPlanner(horizon=args.horizon, topk=args.elites, num_samples=args.samples,
-            opt_steps=args.iters, var_scale=1, eval_every=1, cache_obs=method != 'uncached', **common)
+            opt_steps=args.iters, var_scale=1, eval_every=1, cache_obs=method != 'uncached',
+            time_budget_s=getattr(args, 'time_budget_s', None), **common)
     memo, chunks, plan_seconds, history, controls = None, 0, 0., [], []
     frames = [Image.fromarray(np.asarray(obs['visual']).astype('uint8'))]
     path = [start.tolist()]
@@ -158,6 +159,8 @@ def episode(wm, pre, frameskip, env_cfg, args, method, seed):
         frames.extend(Image.fromarray(np.asarray(v).astype('uint8')) for v in obses['visual'])
         history.append(dict(chunks=chunks, distance=final_error, planning_s=seconds,
                             predicted_objective=getattr(planner, 'history', None)))
+        if getattr(planner, 'budget_stats', None) is not None:
+            history[-1]['budget'] = planner.budget_stats
         print(f'{method} seed={seed} chunks={chunks} distance={final_error:.2f} plan={seconds:.2f}s', flush=True)
     # Annotated real simulator frames; no decoder needed.
     for im in frames:

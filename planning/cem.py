@@ -1,5 +1,7 @@
 import torch
 import numpy as np
+import math
+import time
 from einops import rearrange, repeat
 from .base_planner import BasePlanner
 from utils import move_to_device
@@ -23,6 +25,7 @@ class CEMPlanner(BasePlanner):
         logging_prefix="plan_0",
         log_filename="logs.json",
         cache_obs=False,
+        time_budget_s=None,
         **kwargs,
     ):
         super().__init__(
@@ -42,6 +45,17 @@ class CEMPlanner(BasePlanner):
         self.eval_every = eval_every
         self.logging_prefix = logging_prefix
         self.cache_obs = cache_obs
+        if time_budget_s is not None and (not math.isfinite(time_budget_s) or time_budget_s <= 0):
+            raise ValueError("time_budget_s must be finite and positive")
+        if time_budget_s is not None and opt_steps < 1:
+            raise ValueError("time-budgeted CEM needs at least one round")
+        self.time_budget_s = time_budget_s
+
+    def _sync(self):
+        if self.device.type == "mps":
+            torch.mps.synchronize()
+        elif self.device.type == "cuda":
+            torch.cuda.synchronize(self.device)
 
     def init_mu_sigma(self, obs_0, actions=None):
         """
@@ -70,6 +84,12 @@ class CEMPlanner(BasePlanner):
         Returns:
             actions: (B, T, action_dim) torch.Tensor, T <= self.horizon
         """
+        timed = self.time_budget_s is not None
+        if timed:
+            self._sync()
+        started = time.perf_counter()
+        self.budget_trace = []
+        self.budget_stats = None
         trans_obs_0 = move_to_device(
             self.preprocessor.transform_obs(obs_0), self.device
         )
@@ -89,8 +109,20 @@ class CEMPlanner(BasePlanner):
         mu, sigma = self.init_mu_sigma(obs_0, actions)
         mu, sigma = mu.to(self.device), sigma.to(self.device)
         n_evals = mu.shape[0]
+        if timed:
+            self._sync()
+        preparation_s = time.perf_counter() - started
+        durations = []
 
         for i in range(self.opt_steps):
+            # Always finish one round. Later rounds are admitted only if the
+            # recent measured cost fits, with 10% headroom. A running GPU batch
+            # cannot be interrupted; all overruns are recorded, never hidden.
+            if timed and durations:
+                estimate = 1.1 * max(durations[-3:])
+                if time.perf_counter() - started + estimate > self.time_budget_s:
+                    break
+            round_started = time.perf_counter() if timed else None
             # optimize individual instances
             losses = []
             for traj in range(n_evals):
@@ -127,6 +159,13 @@ class CEMPlanner(BasePlanner):
             self.wandb_run.log(
                 {f"{self.logging_prefix}/loss": np.mean(losses), "step": i + 1}
             )
+            if timed:
+                self._sync()
+                finished = time.perf_counter()
+                durations.append(finished - round_started)
+                self.budget_trace.append(dict(round=i + 1,
+                    elapsed_s=finished - started, round_s=durations[-1],
+                    best_sample_cost=float(np.mean(losses))))
             if self.evaluator is not None and i % self.eval_every == 0:
                 logs, successes, _, _ = self.evaluator.eval_actions(
                     mu, filename=f"{self.logging_prefix}_output_{i+1}"
@@ -138,4 +177,14 @@ class CEMPlanner(BasePlanner):
                 if np.all(successes):
                     break  # terminate planning if all success
 
+        if timed:
+            self._sync()
+            elapsed = time.perf_counter() - started
+            self.budget_stats = dict(budget_s=self.time_budget_s,
+                preparation_s=preparation_s, elapsed_s=elapsed,
+                rounds=len(durations), candidates=len(durations) * self.num_samples * n_evals,
+                predicted_chunks=len(durations) * self.num_samples * n_evals * self.horizon,
+                overrun_s=max(0., elapsed - self.time_budget_s),
+                hit_round_cap=len(durations) == self.opt_steps,
+                trace=self.budget_trace)
         return mu, np.full(n_evals, np.inf)  # all actions are valid
