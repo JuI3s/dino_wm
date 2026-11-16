@@ -38,19 +38,23 @@ def main():
             ax.fill_between(x,[v['ci95'][0] for v in values],[v['ci95'][1] for v in values],color=color,alpha=.12,lw=0)
         ax.set(xlabel='Prediction depth (physical actions)',ylabel='Feature prediction MSE',title=title,xticks=[5,15,25,40])
         ax.set_ylim(bottom=0)
-    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',frameon=False,ncol=1,fontsize=7)
+    ymax=max(ax.get_ylim()[1] for ax in axs)
+    for ax in axs:ax.set_ylim(0,ymax)
+    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',frameon=False,ncol=1,fontsize=7,title=f"{summary['goals']} paired goals",title_fontsize=7)
     finish(fig,axs,out,'prediction_error_diagnostic')
 
     fig,axs=plt.subplots(2,1,figsize=(3.35,4.15),layout='constrained')
     names=['baseline','wider','deeper','restarts'];labels=['Baseline','Wider','Deeper','4 starts']
     for ax,h in zip(axs,[5,8]):
         ss=[next(s for s in summary['settings'] if s['horizon_chunks']==h and s['setting']==name) for name in names]
-        for field,label,color,marker in [('predicted','Predicted cost','#426b8c','o'),('realized','Realized cost','#bd6838','s')]:
-            ax.plot(range(4),[s[f'mean_{field}_cost'] for s in ss],color=color,marker=marker,label=label,lw=1.2)
+        for j,(field,label,color) in enumerate([('predicted','Predicted cost','#426b8c'),('realized','Realized cost','#bd6838')]):
+            ax.bar([i+(j-.5)*.34 for i in range(4)],[s[f'mean_{field}_cost'] for s in ss],width=.32,color=color,label=label)
         ax.set(xticks=range(4),xticklabels=labels,ylabel='Mean terminal feature cost',title=f'{h*5}-action lookahead')
         ax.set_ylim(bottom=0)
         ax.tick_params(axis='x',labelsize=7)
-    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',frameon=False,ncol=2,fontsize=7)
+    ymax=max(ax.get_ylim()[1] for ax in axs)
+    for ax in axs:ax.set_ylim(0,ymax)
+    fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',frameon=False,ncol=2,fontsize=7,title=f"{summary['goals']} paired goals",title_fontsize=7)
     finish(fig,axs,out,'cem_search_diagnostic')
 
     fig,axs=plt.subplots(2,1,figsize=(3.35,4.5),layout='constrained')

@@ -1,0 +1,34 @@
+{
+  "collected_at_utc": "2026-11-16T18:52:17.238394+00:00",
+  "note": "Checksums of the existing released inputs, collected during the diagnostic run. Downloads are pinned by benchmarks/fetch_wall.py.",
+  "files": {
+    "outputs/wall_single/hydra.yaml": {
+      "sha256": "4ed3109219ed6820ce51fd19e4c97199552b3443ed58c502fddd6441784967e1",
+      "bytes": 2010
+    },
+    "outputs/wall_single/checkpoints/model_latest.pth": {
+      "sha256": "8441971becdae934fe08de5b163398390a32f6fe1fb0a8df113290e2468e142b",
+      "bytes": 368656057
+    },
+    "dinov2_vits14_pretrain.pth": {
+      "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "bytes": 88283115
+    },
+    "wall_single/actions.pth": {
+      "sha256": "c9620d6d5029f50b452d31fd04add070591379269903f67f7a4a38c24f718b07",
+      "bytes": 769180
+    },
+    "wall_single/states.pth": {
+      "sha256": "4fd7e0b44dcd37e5adcc32a7f8f310cd0d9bc224cad1c150fe146240d0d6f004",
+      "bytes": 784471
+    },
+    "wall_single/wall_locations.pth": {
+      "sha256": "cc6a714d4599b067d4178e417b130f8ce7fcefbb75c90dbea1b2003268ac8473",
+      "bytes": 385215
+    },
+    "wall_single/door_locations.pth": {
+      "sha256": "1d6920542c0a986a68677145a91cc837b8de98bec7f30cd7e95be5a75f4da354",
+      "bytes": 385215
+    }
+  }
+}

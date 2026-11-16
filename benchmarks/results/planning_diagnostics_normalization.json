@@ -1,0 +1,19 @@
+{
+  "action_mean": [
+    -0.005564616061747074,
+    0.013197818771004677
+  ],
+  "action_std": [
+    0.752332866191864,
+    0.7466897964477539
+  ],
+  "state_mean": [
+    31.894489288330078,
+    31.81402587890625
+  ],
+  "state_std": [
+    17.663522720336914,
+    17.27516746520996
+  ],
+  "source": "Released wall_single actions.pth and states.pth; same float32 mean and unbiased std as benchmarks.wall_control.load"
+}

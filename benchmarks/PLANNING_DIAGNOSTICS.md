@@ -70,8 +70,8 @@ Execute the complete sequence in the simulator. Compare its encoded actual
 observations with (a) uninterrupted model rollout and (b) one-chunk predictions
 refreshed from the actual observation before each chunk. The released
 checkpoint uses one observation of history, so both predictions have the same
-history length. Plot visual, proprioceptive, and combined MSE by prediction
-depth for each action family. The first chunk should agree between the two
+history length. Save visual, proprioceptive, and combined MSE by prediction
+depth for each action family. Plot the combined MSE for both families. The first chunk should agree between the two
 prediction modes within numerical tolerance.
 
 Random sequences measure one specified action distribution. Planner-selected
@@ -119,11 +119,12 @@ Audit and plot a completed run:
 python -m benchmarks.analyze_planning_diagnostics \
   --protocol demo_outputs/planning_diagnostics/protocol.json \
   --runs demo_outputs/planning_diagnostics/runs.json \
+  --normalization demo_outputs/planning_diagnostics/normalization.json \
   --output demo_outputs/planning_diagnostics/summary.json
 python -m benchmarks.plot_planning_diagnostics \
   --protocol demo_outputs/planning_diagnostics/protocol.json \
   --runs demo_outputs/planning_diagnostics/runs.json \
-  --normalization benchmarks/results/planning_diagnostics_normalization.json \
+  --normalization demo_outputs/planning_diagnostics/normalization.json \
   --output-dir demo_outputs/planning_diagnostics/figures
 ```
 
@@ -138,3 +139,61 @@ Reported uncertainty uses 2,000 paired-goal bootstrap resamples with seed 60501.
 Intervals are exploratory percentile intervals without multiplicity adjustment.
 The 20-goal sample and limited optimizer seeds do not establish a universal
 failure mechanism or a globally optimal search configuration.
+
+The analysis also computes a paired horizon interaction at four and 16 rounds:
+`(learned H40 - learned H25) - (simulator H40 - simulator H25)`. For realized
+cost or distance, a positive value means extending the horizon is more harmful
+with learned predictions than with simulator predictions. Its interval uses
+the same paired-goal bootstrap. This describes a backend/horizon interaction
+within the diagnostic and does not identify a unique mechanism in MPC.
+
+
+## Completed 20-goal results
+
+All 240 primary outcomes completed, with 320 returned CEM plans retained
+(including the extra restarts) and 20 independent random action sequences.
+The saved source hashes match the setup committed before the evaluation.
+
+| Search | 25-action successes | 40-action successes | 25-action realized cost | 40-action realized cost |
+| --- | --- | --- | --- | --- |
+| Learned, 32 candidates × 4 rounds | 2/20 | 3/20 | 0.852 | 0.659 |
+| Learned, 128 candidates × 4 rounds | 3/20 | 7/20 | 0.834 | 0.606 |
+| Learned, 32 candidates × 16 rounds | 9/20 | 10/20 | 0.537 | 0.407 |
+| Learned, four baseline starts | 3/20 | 7/20 | 0.723 | 0.565 |
+| Simulator, 32 candidates × 4 rounds | 3/20 | 4/20 | 0.742 | 0.624 |
+| Simulator, 32 candidates × 16 rounds | 11/20 | 15/20 | 0.372 | 0.243 |
+
+Costs are means of the terminal visual-plus-proprioceptive feature MSE.
+Success is measured at the end of the full plan, with no replanning.
+In every record, `predicted_cost` means the learned model's estimate, including
+when the plan was chosen using the simulator. For simulator-selected plans,
+`realized_cost` is the simulator objective evaluated on the returned mean.
+The plotting comparison of predicted and realized costs uses learned-search
+settings only.
+
+At 40 actions, uninterrupted versus refreshed prediction MSE is 0.166 versus
+0.0249 for random actions and 0.326 versus 0.0216 for CEM-selected actions.
+The paired mean differences have exploratory 95% bootstrap intervals
+[0.082, 0.224] and [0.191, 0.420], respectively. This supports accumulated
+prediction error along both action families.
+
+Sixteen CEM rounds reduce mean realized cost relative to four rounds by
+0.315 at 25 actions (95% interval [0.116, 0.543]) and 0.251 at 40 actions
+[0.062, 0.451]. At 40 actions, this gains eight successes and loses one.
+The average predicted cost also falls, from 0.895 to 0.330. Some individual
+plans regress despite lower predicted cost: three at 25 actions and four
+at 40 actions. More search helps overall without removing model mismatch.
+
+At 16 rounds and 40 actions, simulator scoring reaches 15/20 goals versus
+10/20 with learned scoring, with six paired wins and one loss. Mean realized
+cost is lower by 0.164, but its paired interval [-0.019, 0.334] includes zero.
+The simulator advantage is suggestive with this sample. Even simulator scoring
+benefits substantially from more CEM rounds (4/20 to 15/20 at 40 actions),
+showing that prediction accuracy alone does not remove the search limitation.
+
+Every setting reaches at least as many goals at 40 actions as at 25 actions.
+The learned-versus-simulator horizon interactions also have intervals spanning
+zero. These single-plan tests therefore do not establish the cause of the
+previous closed-loop 19/20-to-17/20 downturn. They provide evidence of error
+accumulation and limited optimization in a controlled setting, while the
+closed-loop causal question remains open.

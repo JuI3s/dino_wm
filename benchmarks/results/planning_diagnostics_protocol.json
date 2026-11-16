@@ -1,0 +1,87 @@
+{
+  "experiment": "Single-decision diagnosis of model error and CEM difficulty",
+  "seeds": [
+    50001,
+    50100,
+    50199,
+    50298,
+    50397,
+    50496,
+    50595,
+    50694,
+    50793,
+    50892,
+    50991,
+    51090,
+    51189,
+    51288,
+    51387,
+    51486,
+    51585,
+    51684,
+    51783,
+    51882
+  ],
+  "horizons_chunks": [
+    5,
+    8
+  ],
+  "physical_actions_per_chunk": 5,
+  "action_dim_per_chunk": 10,
+  "terminal_success_distance": 4.5,
+  "encoder_batch": 32,
+  "settings": {
+    "baseline": {
+      "samples": 32,
+      "rounds": 4
+    },
+    "wider": {
+      "samples": 128,
+      "rounds": 4
+    },
+    "deeper": {
+      "samples": 32,
+      "rounds": 16
+    },
+    "restarts": {
+      "samples": 32,
+      "rounds": 4,
+      "restarts": 4
+    },
+    "oracle_baseline": {
+      "samples": 32,
+      "rounds": 4
+    },
+    "oracle_deeper": {
+      "samples": 32,
+      "rounds": 16
+    }
+  },
+  "restart_seeds": "goal_seed + 1000003*r for r=0,1,2,3; same r=0 seed across horizons and backends",
+  "initialization": "Zero mean and unit standard deviation for every independent search; no warm start.",
+  "update": "Gaussian CEM, quarter-population elites, unbiased standard deviation, include current mean as candidate zero, return final elite mean.",
+  "nested_search": "Baseline is the round-four snapshot of deeper search. Three extra baseline restarts plus that snapshot form the four-restart condition. Select the returned mean with lowest predicted cost.",
+  "scoring": "Same visual-plus-proprioceptive terminal feature MSE for both backends. Simulator oracle changes dynamics predictions only, and uses original rendering/encoders.",
+  "oracle": "Canonical Wall transition, with rendering deferred until terminal scoring. Verified against regular step_multiple before evaluation.",
+  "execution": "Execute every full returned plan for 5*H actions without replanning or early stopping. Terminal success is not MPC episode success.",
+  "prediction_test": "At H=8, compare free rollout and actual-observation-refreshed one-chunk prediction on the exact same baseline-CEM plan and on one independent Gaussian random sequence per goal.",
+  "random_action_seed": "goal_seed + 7000003; normalized independent N(0,1) actions, eight chunks.",
+  "timing": "Fixed evaluation counts, not equal wall-clock time. Record synchronized per-round times. Intermediate snapshot copies and final diagnostics are outside round times.",
+  "ordering": "Horizon order rotates by goal; search-group order (learned deep, wider, extra restarts, oracle deep) rotates by goal+horizon index.",
+  "scope": "20 fresh goals, one wider/deeper optimizer seed and four baseline restarts per goal/horizon. No globally optimal reference or closed-loop causal attribution.",
+  "device": "mps",
+  "torch_version": "2.6.0",
+  "platform": "macOS-14.6.1-arm64-arm-64bit",
+  "mps_fallback": "1",
+  "dino_revision": "85a24602099d397264d5b30461ad7f3bfd726ca1",
+  "source_sha256": {
+    "benchmarks/planning_diagnostics.py": "c5fe921a8bcff5dc48d7a861d94e53484ca5afc820391fd4a41d33c56506e563",
+    "benchmarks/wall_control.py": "ff4b92adf33a0d69135aa3f68178cd7130f3089bbd7a936cfe1eb58d213ddf0d",
+    "planning/cem.py": "4caa18c41e72f36f08600a569e47cc0b867127d02d1bf54b324a8de709674fe0",
+    "models/visual_world_model.py": "2e0789576639cbf8439268c04925abff679e8ef4b02a234165291fc13677543e",
+    "env/wall/envs/wall.py": "d8344f0679ed2900a33e7498ad2ae84fa80daf59a83fd375719c3f5729141403",
+    "env/wall/envs/utils.py": "aeed9e86a7ad6d6e2b290a97ec48fa8af3621139ff3bdc5f57c67f9bbfee89fd",
+    "env/wall/wall_env_wrapper.py": "604af3ed9831a2f193a402f8437177a6b417fff725a331112d1b8f5876d79e9e",
+    "preprocessor.py": "c5ad3949628bec91ecdc6f8e011d4cc9f0c8cc9231f2291a77e5daf7e4fd27f3"
+  }
+}

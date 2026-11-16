@@ -1,0 +1,12 @@
+{
+  "python": "3.12.10",
+  "git_commit": "95d61e6b9c9875f29e5ef5df7bdbddf8c1a1affc",
+  "packages": {
+    "torch": "2.6.0",
+    "torchvision": "0.21.0",
+    "numpy": "2.2.4",
+    "einops": "0.8.2",
+    "omegaconf": "2.3.1",
+    "Pillow": "11.2.1"
+  }
+}

@@ -154,6 +154,13 @@ def validate(root):
                 else:
                     require(value == saved_stat[field], f'compute budget/{field}')
         print('PASS compute budget: all trajectories, decision times, optimization rounds, and summaries')
+    if (root / 'planning_diagnostics_protocol.json').exists():
+        from benchmarks.analyze_planning_diagnostics import analyze as analyze_diagnostics
+        diagnostics = analyze_diagnostics(load('planning_diagnostics_protocol.json'),
+            load('planning_diagnostics_runs.json'), load('planning_diagnostics_normalization.json'))
+        require(diagnostics == load('planning_diagnostics_summary.json'),
+                'planning diagnostics: regenerated summary differs')
+        print('PASS planning diagnostics: full returned plans, restart selection, prediction depths, and summaries')
     print('Scope: historical raw cache paths and matched-boundary feedback checks are not '
           'revalidated; those raw trajectories were not versioned.')
 

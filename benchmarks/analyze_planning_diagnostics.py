@@ -115,10 +115,19 @@ def analyze(protocol,rows,norm=None):
                 stat[field]=mean_ci([c[i][field] for c in curves])
             stat['paired_free_minus_refreshed']=mean_ci([c[i]['free_mse']-c[i]['refreshed_mse'] for c in curves])
             errors.append(stat)
-    return dict(settings=settings,comparisons=comparisons,prediction_errors=errors,
+    interactions=[]
+    for learned,oracle in [('baseline','oracle_baseline'),('deeper','oracle_deeper')]:
+        row=dict(learned=learned,oracle=oracle,
+                 formula='(learned H40 - learned H25) - (simulator H40 - simulator H25)')
+        for field in ['realized_cost','distance','success']:
+            differences=[(float(grouped[8,learned][s][field])-float(grouped[5,learned][s][field]))-
+                         (float(grouped[8,oracle][s][field])-float(grouped[5,oracle][s][field])) for s in seeds]
+            row[field+'_horizon_interaction']=mean_ci(differences)
+        interactions.append(row)
+    return dict(settings=settings,comparisons=comparisons,prediction_errors=errors,horizon_interactions=interactions,
                 bootstrap=dict(resamples=2000,seed=60501,unit='paired goal',interval='percentile 95%; exploratory, no multiplicity adjustment'),
                 goals=len(seeds),primary_outcomes=len(seeds)*len(hs)*len(SETTINGS),
-                unique_returned_plans=len(seeds)*len(hs)*len(RAW),random_sequences=len(seeds))
+                recorded_returned_plans=len(seeds)*len(hs)*len(RAW),random_sequences=len(seeds))
 
 
 def main():
