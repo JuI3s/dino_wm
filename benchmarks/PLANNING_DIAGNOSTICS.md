@@ -112,3 +112,29 @@ runner writes a protocol with source hashes before evaluation and saves each
 complete paired goal atomically. Repeat the same command to resume. Changes
 to source, settings, or runtime require a different output directory. The
 oracle and larger searches can take substantial time; no training is needed.
+
+Audit and plot a completed run:
+
+```bash
+python -m benchmarks.analyze_planning_diagnostics \
+  --protocol demo_outputs/planning_diagnostics/protocol.json \
+  --runs demo_outputs/planning_diagnostics/runs.json \
+  --output demo_outputs/planning_diagnostics/summary.json
+python -m benchmarks.plot_planning_diagnostics \
+  --protocol demo_outputs/planning_diagnostics/protocol.json \
+  --runs demo_outputs/planning_diagnostics/runs.json \
+  --normalization benchmarks/results/planning_diagnostics_normalization.json \
+  --output-dir demo_outputs/planning_diagnostics/figures
+```
+
+The versioned normalization file records the released data statistics used by
+this checkpoint. The analyzer accepts `--normalization` to verify every saved
+physical action against its normalized action. The stored full paths allow
+terminal distance and success to be checked without a model. Recomputing the
+feature costs and prediction errors requires the checkpoint and replay of the
+saved action sequences.
+
+Reported uncertainty uses 2,000 paired-goal bootstrap resamples with seed 60501.
+Intervals are exploratory percentile intervals without multiplicity adjustment.
+The 20-goal sample and limited optimizer seeds do not establish a universal
+failure mechanism or a globally optimal search configuration.

@@ -63,3 +63,17 @@ The lookahead dataset does contain complete actions and trajectories.
   unresolved references were reported. Inspected all rendered pages, including
   the two new figures, nine-setting table, and balanced last page. The shared
   headers and footers are present on every page.
+
+## Planning-diagnostic setup
+
+- Three CPU tests passed: diagnostic CEM snapshots match the original planner;
+  deferred-rendering simulator replay matches every state and terminal pixel
+  from normal execution, including collisions; and a controlled biased model
+  produces quadratic accumulated MSE with constant refreshed one-step MSE.
+- The separate smoke-test goal (seed 99002) completed both horizons and all
+  search groups, including the simulator oracle. It is excluded from the
+  20-goal evaluation.
+- The diagnostic analyzer accepted the smoke test and checked action
+  denormalization from the released dataset statistics. It rejected temporary
+  corrupted copies with a missing goal, changed trajectory, incorrect restart
+  selection, shifted prediction depth, or changed shared CEM prefix.
