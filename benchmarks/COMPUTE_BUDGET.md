@@ -83,3 +83,23 @@ then saves each completed episode atomically. Repeat the same command to
 resume. Changing source, settings, or runtime requires a new output directory.
 The complete sweep can take an hour or longer. Episodes include action and
 position traces, per-plan timing, round counts, and optimization traces.
+
+Audit a completed run and regenerate the plots:
+
+```bash
+python -m benchmarks.analyze_compute_budget \
+  --protocol demo_outputs/compute_budget/protocol.json \
+  --runs demo_outputs/compute_budget/runs.json \
+  --output demo_outputs/compute_budget/summary.json
+python -m benchmarks.plot_compute_budget \
+  --protocol demo_outputs/compute_budget/protocol.json \
+  --runs demo_outputs/compute_budget/runs.json \
+  --output-dir demo_outputs/compute_budget/figures
+```
+
+The analyzer rejects incomplete comparisons. It checks all paired goals,
+actions and positions, intermediate stopping checks, timing totals, round
+admission, work counts, and repeated first-round costs. It also saves 95%
+Wilson intervals for the success proportions. The main figure shows measured
+points and connecting lines without a fitted curve. The additional diagnostic
+figure shows budget usage, completed rounds, and first-decision cost reduction.

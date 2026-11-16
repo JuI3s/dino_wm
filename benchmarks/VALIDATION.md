@@ -26,3 +26,20 @@ The historical raw cache trajectories are not versioned, so the saved-data
 audit cannot independently repeat their all-action/path equality assertion.
 The CPU cache example verifies the implementation's equivalence properties.
 The lookahead dataset does contain complete actions and trajectories.
+
+## Equal-budget experiment setup
+
+- Four deterministic CPU tests passed: the deadline admits the expected number
+  of rounds, output matches fixed-round CEM for that count, mandatory first-round
+  overruns are reported, per-call statistics reset, and invalid budgets fail.
+- The existing observation-cache demonstration still passes in both
+  concatenation modes, including predictions, gradients, and selected actions.
+- A separate pretrained smoke test (seed 99001, horizon eight chunks, one-second
+  allowance) completed 15 decisions. It used 8.934 seconds of total planning,
+  recorded every round, and did not reach the goal. It is excluded from the
+  fresh 20-goal evaluation.
+- The new analyzer accepted that smoke run and rejected temporary copies with
+  an omitted episode, incorrect success flag, corrupted final position,
+  altered round count, or hidden overrun. These checks do not assert a favorable
+  task outcome.
+- Existing saved-data audits still pass. No earlier measured record was changed.
