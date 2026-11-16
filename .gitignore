@@ -5,3 +5,6 @@ plan_outputs
 demo_outputs
 .venv-analysis/
 .venv-wall/
+report/build/
+report/figures/*.png
+report/figures/lookahead_summary.json

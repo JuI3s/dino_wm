@@ -13,6 +13,8 @@ environment recorded for the lookahead experiment.
 | `examples.cache_observation` | Rollout, gradient, selected-action, and cache-immutability checks pass in both concatenation modes |
 | `examples.feedback --gain 1.0` | Full 20-goal analytic demonstration completed |
 | `examples.feedback --gain 0.7` | Full 20-goal analytic demonstration completed |
+| `make -C report figures` followed by `make -C report` | Regenerated figures and rebuilt the five-page report without LaTeX overflow or undefined-reference warnings |
+| Render rebuilt PDF and compare all five pages | Every rendered page matches the previously reviewed report |
 
 These checks reran the CPU examples and audited the saved pretrained results.
 They did not rerun the 80-episode GPU sweep. That complete sweep and its

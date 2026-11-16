@@ -1,0 +1,263 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.72in,columnsep=0.28in]{geometry}
+\usepackage{newtxtext,newtxmath,amsmath,microtype,booktabs,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=black]{hyperref}
+\usepackage{titlesec,fancyhdr,titling,needspace}
+\setlength{\droptitle}{-28pt}
+\titleformat{\section}{\sffamily\bfseries\large}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\sffamily\scriptsize BETTER PLANNING WITH A FIXED VISUAL WORLD MODEL}\fancyfoot[L]{\sffamily\scriptsize Course project report | November 2026}\fancyfoot[R]{\sffamily\scriptsize\thepage}}\fancyhf{}\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\sffamily\scriptsize BETTER PLANNING WITH A FIXED VISUAL WORLD MODEL}
+\fancyfoot[L]{\sffamily\scriptsize Course project report | November 2026}\fancyfoot[R]{\sffamily\scriptsize\thepage}
+\setlength{\headheight}{13pt}
+\title{\sffamily\bfseries Better Planning with a\\Fixed Visual World Model}
+\author{\small Feedback frequency, inference efficiency, and trajectory optimization in DINO-WM}
+\date{\small Course project report}
+\begin{document}
+\maketitle
+\fontsize{9.5}{10.8}\selectfont\raggedbottom
+\thispagestyle{fancy}
+\section*{Abstract}We study how controller design affects planning with a fixed DINO-WM checkpoint on the Wall task. Our experiments vary feedback frequency and lookahead length, reuse observation features, and compare trajectory optimizers. Replanning after every action chunk increases success from 55\% to 80\% on 20 paired goals, compared with replanning after every five chunks. Mean total planning time rises from 5.58 to 17.83 seconds. On 20 new goals, extending lookahead from five to 25 physical actions increases success from 35\% to 95\%. Extending it to 40 actions reduces success to 85\% and uses about 2.5 times as much total planning time as 25 actions. Caching observation features reduces per-plan time by 17.0\% across eight paired goals, with identical recorded actions and trajectories. On a separate set of 20 goals, the standard cross-entropy method (CEM) achieves higher success than either move blocking or proximal refinement. These results show how feedback and feature reuse can improve a fixed planning system, and quantify the additional inference cost of more frequent replanning.
+
+\section{Introduction}
+A learned world model predicts what will happen when an agent takes an action. By comparing predicted outcomes with a goal, a controller can plan for new goals using the same model. Its performance depends on how it searches for actions, when it incorporates new observations, and how efficiently it evaluates candidate plans.
+
+We keep the learned model fixed and ask four practical questions:
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\item Does observing and replanning more often improve success?
+\item Does looking farther ahead improve success enough to justify the extra planning time?
+\item Can we avoid repeatedly encoding the same observation?
+\item Do simpler action sequences or gradient-based refinement make the optimizer more effective?
+\end{enumerate}
+
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\centering
+\begin{tikzpicture}[node distance=0.32cm,box/.style={draw=blue!35!black,fill=blue!3,rounded corners,minimum width=5.3cm,minimum height=0.8cm,align=center,font=\small},>={Stealth}]
+\node[box] (obs) {\textbf{Observe}\\Image and position $(x_t,y_t)$};
+\node[box,below=of obs] (plan) {\textbf{Predict and plan}\\Frozen world model and CEM};
+\node[box,below=of plan] (act) {\textbf{Act}\\Execute the first $k$ chunks};
+\draw[->] (obs)--(plan);\draw[->] (plan)--(act);
+\draw[->] (act.east)--++(0.35,0)|-(obs.east);
+\end{tikzpicture}
+\captionof{figure}{The controller predicts future states from the scene image and agent position. After executing part of a plan, it uses a fresh observation to plan again. It infers obstacles from the image and learned dynamics.}
+\end{minipage}\par\medskip
+We begin with the existing controller and change one part of the planning pipeline at a time. For each comparison, we measure task success alongside planning time. We also check that caching preserves the selected actions and resulting trajectories.
+
+\section{Related Work}
+\textbf{Visual world models.} DINO-WM [1] learns action-conditioned dynamics over pretrained DINOv2 patch features and plans toward observational goals. We use its released Wall checkpoint. DINO-WM uses model predictive control (MPC): it optimizes an action sequence with CEM, executes part of the sequence, and replans from a new observation. We study how the execution interval and lookahead length affect this procedure.
+
+\textbf{Structured sampling.} iCEM [2] studies sample-efficient trajectory optimization using temporal structure and memory. Motivated by the role of temporal structure in search, we test a simpler move-blocking scheme that repeats a command within each action chunk. This reduces the number of variables and limits the available action sequences. Our implementation uses move blocking alone, without the other components of iCEM.
+
+\textbf{Proximal optimization.} Proximal methods [3] separate a smooth objective from a regularizer with a tractable proximal operator. We use a quadratic regularizer to penalize large actions and abrupt changes between actions. Its proximal step has an exact solution, while the learned goal objective remains nonconvex.
+
+\section{Methods}
+\subsection{State Representation and Planning Objective}
+The planner receives a scene image $I_t$ and the agent's position $q_t=(x_t,y_t)$. Encoders turn these observations into visual and proprioceptive features. Given a candidate action sequence $U$, the frozen world model predicts their future values. Planning minimizes the terminal feature error:
+\begin{equation}
+\begin{split}
+J(U)={}&\frac{\|\hat v_H(U)-v_g\|_2^2}{d_v}\\
+&+\frac{\|\hat p_H(U)-p_g\|_2^2}{d_p}.
+\end{split}\label{eq:cost}
+\end{equation}
+Here $v_g$ and $p_g$ are goal features, $\hat v_H$ and $\hat p_H$ are predicted terminal features, and $d_v$ and $d_p$ are their respective numbers of scalar entries. The factors $1/d_v$ and $1/d_p$ implement mean squared error. The planner receives the agent's coordinates and relies on visual features and learned dynamics to account for walls.
+Unless stated otherwise, each plan looks ahead five chunks, with five physical actions per chunk. Model predictive control executes the first $k$ chunks, observes the new state, and plans again. We compare a baseline that executes $k=5$ chunks with a controller that executes $k=1$ chunk before replanning. Both reuse the remaining previous plan as an initial guess.
+
+\subsection{Trajectory optimization with CEM}
+Following DINO-WM [1], we use the cross-entropy method (CEM) to minimize the terminal visual and position feature error $J(U)$ in Eq.~\eqref{eq:cost}. CEM searches over action sequences by repeatedly sampling candidates and fitting its sampling distribution to the lowest-cost sequences. Further background on CEM for planning is given in [2].
+
+Each planning call runs four rounds with $32$ candidate plans per round. Both feedback controllers plan $25$ physical actions ahead using these settings. One executes all $25$ actions before replanning, while the other executes five and replans from a fresh observation. Both use observation caching.
+
+\subsection{Observation caching}
+At replanning call $r$, let $O_r$ be the preprocessed observation history and $O_g$ the goal observation. The deterministic observation encoder $E$ contains both the visual and proprioceptive encoders. We encode these observations once at the start of each planning call:
+\begin{equation}
+C_r=E(O_r),\qquad C_g=E(O_g).
+\label{eq:cache}
+\end{equation}
+For CEM update $\ell$ and candidate $j$, let $U_{\ell j}$ be the sampled action sequence. Writing the latent rollout as $F$, we evaluate each candidate using the cached features:
+\begin{equation}
+\begin{aligned}
+\hat Z_{\ell j}&=F(C_r,U_{\ell j}),\\
+L_{\ell j}&=J(U_{\ell j};C_r,C_g).
+\end{aligned}\label{eq:reuse}
+\end{equation}
+The implementation broadcasts $C_r$ and $C_g$ across the candidate batch. Action embeddings and all action-dependent predictions are recomputed for each candidate. The implementation exposes these steps through \texttt{encode\_obs} and \texttt{rollout\_from\_latent}.
+
+Without caching, the initial observation history is encoded again inside each candidate rollout. With $N$ candidates and $K$ CEM updates, a simplified per-instance cost model is
+\begin{equation}
+\begin{aligned}
+T_{\mathrm{uncached}}&\approx KN(c_E+c_F)+c_G,\\
+T_{\mathrm{cached}}&\approx c_E+KNc_F+c_G,\\
+\Delta T&\approx(KN-1)c_E.
+\end{aligned}\label{eq:work}
+\end{equation}
+Here $c_E$ is the cost of encoding one initial observation history, $c_F$ is the candidate rollout cost, and $c_G$ is the goal-encoding cost. Goal features are already encoded once per call in both implementations. This estimate counts encoder and rollout work. Actual runtime also depends on sampling, memory access, and batching. For $N=32$ and $K=4$, initial-history encoding falls from $128$ candidate-equivalent encodings to one.
+
+The cached features depend only on the observation history, so every candidate receives the same initial representation. With a deterministic encoder,
+\begin{equation}
+F(E(O_r),U)=F(C_r,U),\qquad
+\frac{\partial C_r}{\partial U}=0.
+\label{eq:equiv}
+\end{equation}
+The action gradient is therefore preserved wherever the rollout is differentiable. During planning, we keep the model parameters fixed and use evaluation mode to obtain deterministic features. After executing $k$ chunks and receiving fresh feedback, the initial cache is rebuilt:
+\begin{equation}
+C_{r+1}\leftarrow E(O_{r+1}).\label{eq:refresh}
+\end{equation}
+Each planning call builds its cache from the latest observed history. This lets the controller incorporate fresh feedback while reusing features throughout the optimization.
+\subsection{Structured optimizer variants}\textbf{Move-blocked CEM.} One two-dimensional command is repeated for all five physical actions in each chunk, reducing the search from $50$ variables to $10$. Each physical action still has a sampling standard deviation of one. Repeated commands introduce temporal correlation and change the distribution of total movement. Both effects can influence the search.
+
+\textbf{CEM + proximal refinement.} Two CEM updates initialize ten proximal-gradient iterations. The regularizer penalizes action effort and changes between consecutive physical actions:
+\begin{equation}
+R(U)=\frac{\lambda_e}{2}\|U\|_2^2+\frac{\lambda_s}{2}\|DU\|_2^2,
+\label{eq:reg}
+\end{equation}
+where $D$ is the first-difference operator, $\lambda_e=0.001$, and $\lambda_s=0.01$. A gradient step on $J$ is followed by the exact quadratic proximal solve:
+\begin{equation}
+\begin{split}
+\bigl[I+\eta(\lambda_e I+\lambda_sD^\top D)\bigr]U^+
+\\=U-\eta\nabla J(U).
+\end{split}\label{eq:prox}
+\end{equation}
+The initial step size $\eta=10$. Backtracking rejects increases in the combined objective. The resulting updates search locally around the CEM solution.
+
+\section{Experimental Design}
+\textbf{Environment and checkpoint.} Experiments use the original Wall simulator, original data normalization, the released epoch-65 checkpoint, and a frozen DINOv2 ViT-S/14 encoder. The checkpoint remains fixed throughout evaluation. An episode succeeds when the agent is within 4.5 simulator units of its goal. This evaluation uses position distance, while planning uses errors between encoded features.
+
+\textbf{Shared controls.} All methods receive identical start/goal pairs within each comparison and at most 15 executed chunks (75 physical actions). The horizon is five chunks except in the lookahead experiment. The inputs are images and x-y position. Candidate plans are evaluated through the learned model, and the simulator advances only when the controller executes actions.
+
+\textbf{Paired evaluation.} Pilot seeds are 1, 100, 199, 298, and 397. The optimizer comparison uses 20 held-out goals with seeds $1001+99i$, $i=0,\ldots,19$. The feedback comparison uses a separate 20-goal set with seeds $20001+99i$. Settings were fixed after the pilot runs. The feedback goals were selected before evaluation, without further tuning.
+
+\textbf{Lookahead experiment.} We test horizons of $1$, $3$, $5$, and $8$ chunks, corresponding to $5$, $15$, $25$, and $40$ physical actions. Every controller executes five actions before replanning. The four settings use the same $20$ new goals with seeds $30001+99i$, the same CEM settings, and the same $75$-action execution limit. We rotate setting order across goals. Longer horizons require more predictions per candidate plan.
+
+\textbf{Timing.} We measure planning time per episode, or per call for caching. The lookahead sweep uses a different software environment, so its timings are compared only within that sweep.
+
+\Needspace{450pt}
+\section{Results}
+\subsection{Replanning more often}
+We compare two controllers on the same $20$ start and goal pairs. One replans after every $25$ physical actions (five chunks), and the other replans after every five actions (one chunk). Both use the same CEM settings and can execute at most $75$ physical actions.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/feedback_tradeoff_column.pdf}
+\captionof{figure}{Replanning more often increases success from $55\%$ to $80\%$. Average total planning time rises from $5.58$ to $17.83$ seconds per episode. One chunk contains five physical actions.}
+\end{minipage}\par\smallskip
+
+The controller that replans more often reaches $16$ goals, compared with $11$ for the baseline. It succeeds on all $11$ goals reached by the baseline and on five additional goals. It also finishes closer to the goal on average, with final distance decreasing from $9.52$ to $6.38$ simulator units.
+
+This improvement takes more planning time: $17.83$ seconds per episode instead of $5.58$ seconds, or about $3.2$ times as long. The agent takes fewer physical actions on average, but calls the planner more often.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering\small
+\captionof{table}{Feedback comparison on the same $20$ goals. Distance is the average final distance to the goal. Time is the average total planning time per episode.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Replan after & Goals reached & Distance & Time (s) \\
+\midrule
+25 actions & 11/20 & 9.52 & 5.58 \\
+5 actions & 16/20 & 6.38 & 17.83 \\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+We also checked whether each controller passed within the success threshold after every five physical actions. The counts remained $11$ and $16$. Checking for success more often therefore does not explain the difference.
+
+\Needspace{460pt}
+\subsection{Lookahead and planning time}
+We test lookaheads of $5$, $15$, $25$, and $40$ physical actions on the same $20$ new goals. Every controller executes five actions before replanning and uses the same CEM settings.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/lookahead_tradeoff.pdf}
+\captionof{figure}{Success improves up to $25$ actions of lookahead in this sweep. Extending the horizon to $40$ actions takes more planning time and reaches fewer goals. Each point is a tested setting on the same $20$ goals. Lines connect the measured settings. Time is the mean total planning time per episode.}\label{fig:lookahead}
+\end{minipage}\par\smallskip
+
+With $25$ actions of lookahead, the controller reaches $19$ goals, compared with seven at five actions. Mean total planning time rises from $30.6$ to $85.6$ seconds per episode. The additional lookahead improves success from $35\%$ to $95\%$.
+
+With $40$ actions of lookahead, it reaches $17$ goals and takes $210.3$ seconds per episode, about $2.5$ times the planning time of the $25$-action setting. It reaches one goal that the $25$-action controller misses, but fails on three goals that the $25$-action controller reaches.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering\small
+\captionof{table}{Lookahead comparison on $20$ new goals. Episode time is averaged over goals. Per-plan time averages all planning calls.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Lookahead & Goals reached & s/plan & s/episode \\
+\midrule
+5 actions & 7/20 & 2.7 & 30.6 \\
+15 actions & 14/20 & 8.2 & 62.1 \\
+25 actions & 19/20 & 12.4 & 85.6 \\
+40 actions & 17/20 & 18.7 & 210.3 \\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+The $40$-action controller also makes more planning calls before an episode ends: $11.3$ on average, compared with $6.9$ for the $25$-action controller. Its higher total cost comes from both more expensive plans and more planning calls.
+
+\Needspace{420pt}
+\subsection{Reusing observation features}
+We compare planning with and without caching on the same eight goals. Caching computes the current observation features once and reuses them while evaluating candidate plans.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/caching_pairs_column.pdf}
+\captionof{figure}{Each line connects the timings for the same goal with and without caching. The green line shows the average. Caching reduces average planning time by $17.0\%$.}
+\end{minipage}\par\smallskip
+
+Average time per planning call falls from $2.618$ to $2.172$ seconds. The recorded actions and paths are identical in both versions. Caching saves time by avoiding repeated observation encoding. The model still predicts a separate outcome for each candidate plan.
+
+\Needspace{420pt}
+\subsection{Comparing planning methods}
+On a separate set of $20$ goals, we compare standard CEM, CEM with repeated commands within each chunk (move blocking), and CEM followed by proximal refinement. All three controllers replan after every $25$ physical actions.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/optimizer_comparison_column.pdf}
+\captionof{figure}{Standard CEM reaches the most goals. In the lower plot, each dot compares one method with CEM on the same goal. Values below zero mean it finishes closer to the goal than CEM. Values above zero mean it finishes farther away. Black lines show the averages.}
+\end{minipage}\par\smallskip
+
+CEM reaches $14$ goals, move blocking reaches $12$, and CEM with proximal refinement reaches $11$. Move blocking succeeds on two goals where CEM fails, but fails on four goals where CEM succeeds. Proximal refinement succeeds on one goal where CEM fails and fails on four where CEM succeeds.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering\small
+\captionof{table}{Planning-method comparison. Distance and total planning time are averages over $20$ goals. This set of goals differs from the feedback experiment in Table~1.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Method & Goals reached & Distance & Time (s) \\
+\midrule
+CEM & 14/20 & 7.31 & 4.68 \\
+Move blocking & 12/20 & 7.16 & 5.39 \\
+CEM + proximal & 11/20 & 10.06 & 4.59 \\
+\bottomrule\end{tabular}\end{minipage}\par\smallskip
+
+Move blocking has a slightly lower average final distance than CEM, despite reaching fewer goals. CEM with proximal refinement takes about the same planning time as CEM and has a larger average final distance.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/proximal_trajectories.pdf}
+\captionof{figure}{Two examples comparing CEM with CEM followed by proximal refinement. Refinement helps in the top row and hurts in the bottom row. Squares mark starting positions, crosses mark final positions, and green circles mark goals. These are the first test cases with each outcome. The refinement method uses two CEM rounds followed by ten proximal-gradient steps, while standard CEM uses four CEM rounds.}
+\end{minipage}\par\smallskip
+
+Before this comparison, we tried gradient descent starting from zero actions. It failed to reach the goal in all five initial trials. Adding the action penalties and proximal updates also failed in two initial trials. We then used CEM to find a starting plan for refinement. The $20$-goal comparison above evaluates that choice on a separate set of goals.
+
+\section{Discussion and Limitations}
+Replanning more often improves success in the feedback comparison. With the same CEM settings per plan, fresh feedback raises the success count and reduces the number of executed actions. The additional planning time matters in practice. In the lookahead sweep, a $25$-action horizon achieves the highest success, while a $40$-action horizon takes more time and reaches fewer goals. An equal-total-compute comparison would help establish how to allocate a fixed planning budget between longer lookahead, more candidate plans, and more frequent feedback.
+
+Caching offers a complementary improvement. It reduces repeated encoder work while preserving the recorded behavior, making it useful across either feedback schedule. The measured speedup also shows that candidate dynamics predictions remain a substantial part of planning cost.
+
+The optimizer results suggest that reducing the search dimension or adding local refinement requires care. Move blocking changes the available action sequences and their sampling distribution. Proximal refinement favors smaller and smoother controls. These choices may help some routes and hinder others, as the paired successes and failures illustrate.
+
+Our evaluation covers one task, one checkpoint, and 20 paired goals per main comparison. Repeated optimizer seeds, additional tasks, and changed dynamics would give a stronger picture of robustness. Timings were measured on an Apple M2 Pro. Planning times varied during the lookahead sweep, so the reported averages describe this desktop run. The lookahead sweep was run for this report using PyTorch 2.6 with MPS and CPU fallback enabled. The other comparisons use previously saved project logs.
+
+A useful next experiment is adaptive feedback. The controller could observe every chunk and replan when the prediction error exceeds a threshold chosen on pilot goals. New paired goals would allow comparison with both fixed intervals using success, physical actions, replan count, and total inference time, including the extra observation encodings. Outcomes for adaptive feedback and equal-compute comparisons have yet to be measured.
+
+\section{Conclusion}
+With the DINO-WM checkpoint fixed, more frequent replanning improves success in the tested Wall setting at a higher inference cost. In the lookahead comparison, a $25$-action horizon achieves the highest success, while extending the horizon to $40$ actions costs more and reaches fewer goals. Observation caching reduces planning time with unchanged recorded actions and trajectories. CEM achieves the highest success among the tested trajectory optimizers. Together, these experiments show how controller design and implementation efficiency affect the performance of a learned world model.
+
+\section*{References}
+{\small [1] Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto. \emph{DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning.} arXiv:2411.04983, 2024; revised 2025. \url{https://arxiv.org/abs/2411.04983}.}
+
+{\small [2] Cristina Pinneri et al. \emph{Sample-efficient Cross-Entropy Method for Real-time Planning.} CoRL, PMLR 155:1049-1065, 2021. \url{https://proceedings.mlr.press/v155/pinneri21a.html}.}
+
+{\small [3] Neal Parikh and Stephen Boyd. \emph{Proximal Algorithms.} Foundations and Trends in Optimization, 1(3):123-231, 2014. \url{https://web.stanford.edu/~boyd/papers/prox_algs.html}.}
+
+\subsection*{Evidence and reproducibility note}
+Project source: local \texttt{dino\_wm} repository, \path{benchmarks/README.md}, and saved \texttt{results/} protocols and summaries for feedback, lookahead, optimizer, and caching comparisons. Author, course, and institution details remain to be added. Revised 15 November 2026. The benchmark README contains reproduction commands and the saved environment manifest records package versions. The layout follows a two-column academic format.
+
+
+\end{document}
