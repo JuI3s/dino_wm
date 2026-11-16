@@ -8,3 +8,4 @@ demo_outputs
 report/build/
 report/figures/*.png
 report/figures/lookahead_summary.json
+report/figures/compute_budget_summary.json

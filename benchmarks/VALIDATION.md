@@ -58,3 +58,8 @@ The lookahead dataset does contain complete actions and trajectories.
   40-action setting. Actual mean time appears beside nominal allowances.
 - Existing feedback, caching, optimizer, and lookahead evidence still passes
   its saved-data audit. Earlier experiment records are unchanged.
+
+- Rebuilt the updated seven-page PDF with LaTeX twice. No overfull boxes or
+  unresolved references were reported. Inspected all rendered pages, including
+  the two new figures, nine-setting table, and balanced last page. The shared
+  headers and footers are present on every page.

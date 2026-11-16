@@ -12,7 +12,7 @@ The audit needs only Python 3.11 or newer:
 python3 -m benchmarks.validate_results
 ```
 
-It checks the recorded optimizer, feedback, caching, and lookahead comparisons.
+It checks the recorded optimizer, feedback, caching, lookahead, and equal-budget comparisons.
 The lookahead check includes all 80 complete trajectories and their timings.
 The older optimizer and feedback records omit raw paths. Their aggregate
 metrics can be recomputed, but historical cache path equality and intermediate
@@ -26,10 +26,11 @@ source .venv-analysis/bin/activate
 python -m pip install -r benchmarks/analysis_requirements.txt
 python -m benchmarks.plot_report --column --output-dir demo_outputs/reproduced/figures
 python -m benchmarks.plot_lookahead --output-dir demo_outputs/reproduced/figures
+python -m benchmarks.plot_compute_budget --output-dir demo_outputs/reproduced/figures
 ```
 
-The second command also writes the recomputed `lookahead_summary.json` into
-the output directory. Its values should match the versioned summary exactly.
+The lookahead and compute-budget plotters also write their recomputed summary
+JSON files into the output directory. Its values should match the versioned summary exactly.
 PNG/PDF rendering can vary with fonts and plotting-library versions.
 
 ## 2. Run the CPU demonstrations
@@ -124,3 +125,26 @@ requires the named `wall_holdout`, `wall_cache`, and `wall_feedback` folders,
 including their GIFs, and writes into tracked `benchmarks/results`. Use it only
 when intentionally publishing a new complete comparison. Plot regeneration
 and the saved-data audit above do not require those ignored raw folders.
+
+## 4. Compare equal decision-time allowances
+
+[The equal-budget protocol](COMPUTE_BUDGET.md) fixes the experiment before
+evaluation. It uses 180 episodes: 20 paired goals, three horizons, and three
+time allowances. The time allowance applies at each decision, while total
+episode time also depends on how many decisions the controller needs.
+
+```bash
+python -m unittest discover -s tests -p 'test_cem_budget.py' -v
+PYTORCH_ENABLE_MPS_FALLBACK=1 python -m benchmarks.compute_budget_sweep \
+  --assets "$WALL_ASSETS" --output demo_outputs/compute_budget
+python -m benchmarks.plot_compute_budget \
+  --protocol demo_outputs/compute_budget/protocol.json \
+  --runs demo_outputs/compute_budget/runs.json \
+  --output-dir demo_outputs/compute_budget/figures
+```
+
+Repeat the exact sweep command to resume. The protocol includes hashes of the
+runner, controller, and CEM source; changes require a new output directory.
+Fixed time allowances do not guarantee identical round counts across reruns
+on the same hardware. Device load can change the trajectories as well as the
+timing. For auditing the recorded findings, use the versioned run records.

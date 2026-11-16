@@ -270,3 +270,20 @@ The generator validates all 80 records, paired start and goal positions,
 action and trajectory lengths, final distances, success flags, and timing
 totals before plotting. The course report places this figure in Results,
 alongside the corresponding numerical comparison.
+
+## Equal decision-time allowances
+
+The new [equal-budget experiment](COMPUTE_BUDGET.md) compares 5-, 25-, and
+40-action lookahead under 1-, 2-, and 4-second allowances per decision. It
+contains 180 measured episodes on 20 fresh paired goals. At 25-action
+lookahead, success rises from 10/20 to 13/20 between one and two seconds, then
+stays at 13/20 with four seconds. The predicted cost continues to decrease.
+
+Actual time, optimization rounds, and every deadline overrun are included.
+The experiment uses shared time targets; strict deadlines were not enforced.
+See the linked protocol for the complete results, timing limits, diagnostics,
+and reproduction commands. Regenerate its plots with:
+
+```bash
+python -m benchmarks.plot_compute_budget --output-dir demo_outputs/reproduced/figures
+```

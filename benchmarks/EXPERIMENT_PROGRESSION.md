@@ -22,7 +22,11 @@ checkpoint below gives a reviewer concrete evidence to assess.
 | 12 | `ec40bee` | Complete 80-run lookahead results | Relate success to measured planning time on 20 paired goals |
 | 13 | `37b627f` | Portable audits, dependency pins, isolated plot output | Recompute evidence without overwriting recorded results |
 | 14 | `0bfb61d` | PDF, LaTeX source, assets, and report build | Rebuild the report from this checkout |
-| 15 | This documentation commit | Updated overview and assessment checkpoints | Connect each claim to its experiment and reproduction command |
+| 15 | `891fdc4` | Updated overview and assessment checkpoints | Connect each claim to its experiment and reproduction command |
+| 16 | `efdc8eb` | Fixed decision-time experiment and CEM deadline tests | Separate the time allowance from horizon length and verify stopping behavior |
+| 17 | `5ea087e` | Budget audits and optimization diagnostics | Check actual time usage, every CEM round, and paired first-decision costs |
+| 18 | `0370cd4` | Complete 180-episode equal-budget results | Recover success counts, model-cost improvement, unused time, and all overruns |
+| 19 | Current report commit | Equal-budget Results section and updated reproduction guide | Rebuild the seven-page report and connect every new figure to measured records |
 
 Inspect any stage with `git show --stat <commit>` and `git show <commit>`.
 The commands below run from the current branch, which contains all dependencies.
@@ -38,7 +42,8 @@ The [reproduction guide](REPRODUCING.md) gives environment setup and full runs.
 | D. Optimizer comparison | Audit `wall_runs.json` and `wall_summary.json` | Recover 14/20, 12/20, and 11/20 successes for CEM, move blocking, and CEM + proximal; include paired regressions |
 | E. Feedback and efficiency | Audit feedback and caching summaries | Recover 11/20 versus 16/20 successes and the 17.0% caching time reduction; distinguish total episode time from per-plan time |
 | F. Lookahead and compute | Audit all 80 records in `lookahead_runs.json` | Recover 7/20, 14/20, 19/20, and 17/20 successes; explain the 25-to-40-action tradeoff without claiming a proven failure mechanism |
-| G. Reproducibility and presentation | Run the audit, regenerate figures into a separate directory, and build the PDF | Obtain matching summary values and a readable report with figures in the corresponding Results subsections |
+| G. Equal planning-time allowances | Audit all 180 budgeted episodes and run the CEM budget tests | Recover the 10/20, 13/20, 13/20 plateau for 25-action lookahead; distinguish nominal allowance, actual usage, and total episode time |
+| H. Reproducibility and presentation | Run the audit, regenerate figures into a separate directory, and build the PDF | Obtain matching summary values and a readable report with figures in the corresponding Results subsections |
 
 A short review session can run:
 
@@ -47,6 +52,7 @@ python3 -m benchmarks.validate_results
 python -m examples.cache_observation
 python -m benchmarks.plot_report --column --output-dir demo_outputs/review/figures
 python -m benchmarks.plot_lookahead --output-dir demo_outputs/review/figures
+python -m benchmarks.plot_compute_budget --output-dir demo_outputs/review/figures
 make -C report
 ```
 
@@ -63,11 +69,13 @@ they do not claim that those experiments were originally developed in this
 commit sequence. README snapshots changed as the staged explanation evolved.
 Commit dates are the actual commit dates, and the original branch is preserved.
 
-The later lookahead study contains new measured episodes. Its protocol file
-was written when the sweep launched, before evaluation. Each completed episode
-was saved immediately. The setup and completed results were committed
-separately, with no backdating. All four horizons use the same 20 goals and
-feedback every five physical actions; their execution order rotates by goal.
+The later lookahead and equal-budget studies contain new measured episodes.
+Each protocol was saved at launch, before evaluation, and each completed
+episode was saved immediately. Setup, analysis, and results are separate
+commits with no backdating. The lookahead sweep pairs four horizons on 20
+goals. The equal-budget sweep pairs three horizons and three time allowances
+on a separate 20-goal set. Both receive feedback every five physical actions
+and rotate setting order by goal.
 
 ## Scope of the evidence
 
@@ -75,10 +83,10 @@ feedback every five physical actions; their execution order rotates by goal.
   raw paths and videos. Their summary values can be audited from this checkout.
   Rechecking the historical all-action cache equivalence and intermediate
   feedback stopping metric requires the original raw runs or a new run.
-- The lookahead comparison includes every action and position, per-call times,
-  protocol, summary, and software manifest. It supports the full trajectory
-  consistency audit in `benchmarks.validate_results`.
-- The report rebuilds from its versioned vector figures. Four numerical figures
+- The lookahead and equal-budget comparisons include every action and position,
+  per-call times, protocols, summaries, and software manifests. These records support
+  the full trajectory consistency audit in `benchmarks.validate_results`.
+- The report rebuilds from its versioned vector figures. Six numerical figures
   can also be regenerated from the saved JSON. The two-example proximal
   trajectory figure is an archived asset from the original simulator videos.
 - Timing varies across hardware and runtime conditions. Earlier measurements
@@ -88,3 +96,9 @@ feedback every five physical actions; their execution order rotates by goal.
   possible explanations for the long-horizon downturn. The 20-goal sweep does
   not isolate their contributions. More optimizer seeds and targeted ablations
   would be needed to establish the cause.
+
+The equal-budget protocol was committed before its evaluation began. It uses
+20 new goals and rotates nine horizon/budget settings. Its source hashes and
+per-round traces make the stopping policy auditable. A hardware-dependent
+time allowance can produce different round counts on a new run, even with
+the same random seeds.

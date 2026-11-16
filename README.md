@@ -19,6 +19,7 @@ The model stays fixed throughout the experiments.
 | Observation caching | 17.0% less time per plan, with identical recorded actions and trajectories in the paired comparison |
 | Lookahead length | Success is 35%, 70%, 95%, and 85% at 5, 15, 25, and 40 actions; 40 actions uses about 2.5 times the total planning time of 25 |
 | Optimizer variants | Standard CEM reaches 14/20 goals, move blocking 12/20, and CEM with proximal refinement 11/20 |
+| Equal decision-time allowances | With 25-action lookahead, success is 10/20, 13/20, and 13/20 at 1, 2, and 4 seconds; predicted cost continues to improve |
 
 Each main comparison uses its own paired 20-goal set. Caching uses eight paired
 goals. Timing comparisons are within each experiment. These measurements are
@@ -26,6 +27,12 @@ for the course-project settings, not a reproduction of the paper's larger-budget
 benchmark. The cause of the lookahead downturn remains an open question.
 
 <img src="benchmarks/results/report_figures/lookahead_tradeoff.png" alt="Success and planning time across four lookahead lengths on 20 paired goals" width="420">
+
+[The equal-budget comparison](benchmarks/COMPUTE_BUDGET.md) records actual
+time and overruns as well as nominal allowances. It tests optimization under
+a shared time target per decision; it does not equalize total episode time.
+
+<img src="benchmarks/results/report_figures/compute_budget_tradeoff.png" alt="Success under shared decision-time allowances and actual measured compute" width="420">
 
 Quick audit of the committed measurements, without a checkpoint or GPU:
 
