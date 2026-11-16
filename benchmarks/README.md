@@ -1,5 +1,8 @@
 # Pretrained Wall control experiments
 
+[Reproduction commands](REPRODUCING.md) · [Assessment stages](EXPERIMENT_PROGRESSION.md) ·
+[Validation record](VALIDATION.md) · [Course report](../report/dino_wm_course_project.pdf)
+
 The runnable experiment is `wall_control.py`. It uses the authors' **epoch-65
 Wall checkpoint**, frozen DINOv2 ViT-S/14, original Wall simulator, original
 data normalization, and original success threshold (state distance < 4.5).
@@ -77,7 +80,8 @@ figure are in
 ## Run it
 
 ```bash
-python -m pip install -r benchmarks/wall_requirements.txt
+python -m pip install -r benchmarks/lookahead_requirements.txt
+export PYTORCH_ENABLE_MPS_FALLBACK=1
 python -m benchmarks.fetch_wall
 # One real failure recovered by frequent feedback, suitable for a live demo:
 python -m benchmarks.wall_control --methods cem mpc1 --episodes 1 \
@@ -92,11 +96,14 @@ python -m benchmarks.wall_control --methods cem blocked_cem hybrid \
   --output demo_outputs/wall_holdout
 ```
 
-Use `/private/tmp/dino-bench-env/bin/python` on the current machine. MPS needs
-normal macOS GPU access; the Codex sandbox needs approval to run it. CPU is
-supported with `--device cpu` but substantially slower. Assets (~2.7 GB of
-downloads) are cached under ignored `demo_outputs/assets`; only Wall metadata
-and its checkpoint are extracted. SHA-256 checks verify the downloads.
+The pinned setup above uses the runtime of the new lookahead experiment.
+Earlier saved measurements used a different environment, recorded in
+`results/wall_environment.txt`. Use `--device mps` on Apple Silicon macOS,
+or `--device cpu` for a CPU run. Hardware and software changes can affect
+outcomes and timings. Assets (about 2.7 GB of downloads) are cached under
+ignored `demo_outputs/assets`; downloads are checked with SHA-256. The
+[reproduction guide](REPRODUCING.md) explains reusing assets, saving new runs,
+and regenerating figures without overwriting the committed evidence.
 
 ## What changes between controllers
 
@@ -188,7 +195,8 @@ trajectories are needed. Each figure is saved as a vector PDF and a 250-dpi PNG.
 - `optimizer_comparison`: held-out success and every per-goal distance change
   relative to CEM, including regressions. Black marks indicate mean changes.
 
-The two 20-goal evaluation sets are kept separate. The plot generator checks
+The two original 20-goal evaluation sets are kept separate. The later lookahead
+sweep uses a third set. The plot generator checks
 saved sample sizes, success counts, and timing means before plotting. These
 figures visualize existing measurements; they do not add experimental runs.
 
@@ -220,9 +228,16 @@ excluded. This sweep uses PyTorch 2.6 on an Apple M2 Pro, with CPU fallback
 enabled. Compare timings within this sweep, since earlier
 experiments used a different software environment.
 
-After all 80 episodes complete, copy `protocol.json` and `runs.json` to
-`results/lookahead_protocol.json` and `results/lookahead_runs.json`, then run
-`python -m benchmarks.plot_lookahead`. The plot compares success with both
+Analyze a new completed sweep without replacing the saved evidence:
+
+```bash
+python -m benchmarks.plot_lookahead \
+  --protocol demo_outputs/lookahead/protocol.json \
+  --runs demo_outputs/lookahead/runs.json \
+  --output-dir demo_outputs/lookahead/analysis
+```
+
+For the committed dataset, use `python -m benchmarks.plot_lookahead --output-dir demo_outputs/reproduced/figures`. The plot compares success with both
 lookahead length and mean total planning time per episode. Lines connect
 measured settings in horizon order. Candidate count stays fixed, while
 longer model rollouts require more work per candidate.

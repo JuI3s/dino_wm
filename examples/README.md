@@ -10,8 +10,8 @@ python -m examples.feedback --gain 0.7
 python -m examples.cache_observation
 ```
 
-In this workspace, the ready-to-use interpreter is
-`/private/tmp/dino-bench-env/bin/python` (a temporary environment).
+For the pinned runtime used by the course project, follow the
+[portable environment setup](../benchmarks/REPRODUCING.md#2-run-the-cpu-demonstrations).
 
 ## 1. More frequent feedback can still fail
 
@@ -54,8 +54,8 @@ prediction still runs for every candidate and time step.
 
 ## Apply the switches to pretrained Wall
 
-The [pretrained benchmark](../benchmarks/README.md) now runs this experiment on
-the Mac. The legacy `plan.py` command below additionally requires the original
+The [pretrained benchmark](../benchmarks/README.md) runs this experiment with
+the released Wall model. The legacy `plan.py` command below additionally requires the original
 repository environment; the reported measurements use the standalone runner.
 Checkpoints must be under
 `<checkpoint-root>/outputs/wall_single/{hydra.yaml,checkpoints/model_latest.pth}`.

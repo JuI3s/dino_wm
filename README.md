@@ -3,6 +3,40 @@
 
 [Gaoyue Zhou](https://gaoyuezhou.github.io/), [Hengkai Pan](https://hengkaipan.github.io/), [Yann LeCun](https://yann.lecun.com/) and [Lerrel Pinto](https://www.lerrelpinto.com/), New York University, Meta AI
 
+## Course project: Better Planning with a Fixed Visual World Model
+
+This fork studies planning choices using the released DINO-WM Wall checkpoint.
+The model stays fixed throughout the experiments.
+
+**Start here:** [course report](report/dino_wm_course_project.pdf) ·
+[assessment stages and commits](benchmarks/EXPERIMENT_PROGRESSION.md) ·
+[reproduction commands](benchmarks/REPRODUCING.md) ·
+[validation record](benchmarks/VALIDATION.md)
+
+| Experiment | Observed result |
+| --- | --- |
+| Feedback frequency | Replanning every five physical actions reaches 16/20 goals, versus 11/20 when replanning every 25 actions |
+| Observation caching | 17.0% less time per plan, with identical recorded actions and trajectories in the paired comparison |
+| Lookahead length | Success is 35%, 70%, 95%, and 85% at 5, 15, 25, and 40 actions; 40 actions uses about 2.5 times the total planning time of 25 |
+| Optimizer variants | Standard CEM reaches 14/20 goals, move blocking 12/20, and CEM with proximal refinement 11/20 |
+
+Each main comparison uses its own paired 20-goal set. Caching uses eight paired
+goals. Timing comparisons are within each experiment. These measurements are
+for the course-project settings, not a reproduction of the paper's larger-budget
+benchmark. The cause of the lookahead downturn remains an open question.
+
+<img src="benchmarks/results/report_figures/lookahead_tradeoff.png" alt="Success and planning time across four lookahead lengths on 20 paired goals" width="420">
+
+Quick audit of the committed measurements, without a checkpoint or GPU:
+
+```bash
+python3 -m benchmarks.validate_results
+```
+
+Build the paper from its LaTeX source and versioned figures with
+`make -C report`. The upstream DINO-WM installation and training instructions
+follow below.
+
 ![teaser_figure](assets/intro.png)
 
 # Getting Started
@@ -164,8 +198,9 @@ Planning logs and visualizations can be found in `./plan_outputs`.
 
 [CPU examples](examples/README.md) illustrate feedback and redundant encoding.
 [Pretrained Wall experiments](benchmarks/README.md) compare CEM, move blocking,
-and proximal-gradient refinement using the released checkpoint, with no training.
-Measured results are saved under `benchmarks/results`.
+proximal-gradient refinement, feedback frequency, caching, and lookahead using
+the released checkpoint, with no training. Measured results are saved under
+`benchmarks/results`; the current paper and build live under `report`.
 
 
 ## Citation

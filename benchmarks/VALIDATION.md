@@ -5,6 +5,8 @@ environment recorded for the lookahead experiment.
 
 | Check | Outcome |
 | --- | --- |
+| Stage commits from `ac3586f` through `0bfb61d` | Changed Python files parse, JSON files decode, and all 14 patches pass whitespace checks |
+| Documentation links and assessment commit references | Local targets and referenced commits exist |
 | `python3 -m benchmarks.validate_results` | All saved comparisons pass; 80 lookahead records audited |
 | Validator with one episode removed from a temporary copy | Rejected the incomplete dataset |
 | Validator with a success flag flipped in a temporary copy | Rejected the inconsistent outcome |
