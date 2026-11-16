@@ -1,5 +1,5 @@
 """Validate and plot the completed horizon sweep from versioned results."""
-import json, math
+import argparse, json, math
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -8,8 +8,15 @@ import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parent/'results'
 
 def main():
-    protocol=json.loads((ROOT/'lookahead_protocol.json').read_text())
-    rows=json.loads((ROOT/'lookahead_runs.json').read_text())
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--protocol', type=Path, default=ROOT/'lookahead_protocol.json')
+    parser.add_argument('--runs', type=Path, default=ROOT/'lookahead_runs.json')
+    parser.add_argument('--output-dir', type=Path, help='Write figures and summary here without changing saved evidence')
+    args=parser.parse_args()
+    out=args.output_dir if args.output_dir is not None else ROOT/'report_figures'
+    out.mkdir(parents=True, exist_ok=True)
+    protocol=json.loads(args.protocol.read_text())
+    rows=json.loads(args.runs.read_text())
     hs=protocol['horizons_chunks'];seeds=protocol['seeds'];summary=[]
     assert len(rows)==len(hs)*len(seeds)
     pairs={}
@@ -34,7 +41,8 @@ def main():
         for h in hs:
             assert pairs[h][seed]['start']==pairs[hs[0]][seed]['start']
             assert pairs[h][seed]['goal']==pairs[hs[0]][seed]['goal']
-    (ROOT/'lookahead_summary.json').write_text(json.dumps(summary,indent=2))
+    summary_path=(out if args.output_dir is not None else ROOT)/'lookahead_summary.json'
+    summary_path.write_text(json.dumps(summary,indent=2))
     plt.rcParams.update({'font.size':8,'pdf.fonttype':42})
     fig,axs=plt.subplots(2,1,figsize=(3.35,3.9),layout='constrained')
     rate=np.array([100*s['successes']/s['n'] for s in summary]);look=[s['lookahead_actions'] for s in summary];times=[s['mean_planning_s'] for s in summary]
@@ -47,7 +55,6 @@ def main():
         axs[1].annotate(f'{h} actions',(x,y),xytext=(3 if i<3 else -3,9 if i==2 else -14),textcoords='offset points',ha='left' if i<3 else 'right',fontsize=7)
     for ax in axs:
         ax.spines[['top','right']].set_visible(False);ax.grid(alpha=.2);ax.set_axisbelow(True);ax.margins(x=.08);ax.set_yticks([0,25,50,75,100])
-    out=ROOT/'report_figures';out.mkdir(exist_ok=True)
     for ext in ['pdf','png']:fig.savefig(out/f'lookahead_tradeoff.{ext}',dpi=300,bbox_inches='tight')
     print(json.dumps(summary,indent=2))
 if __name__=='__main__':main()

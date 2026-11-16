@@ -73,5 +73,8 @@ if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--column',action='store_true',help='Stack panels for a two-column paper')
-    COLUMN=parser.parse_args().column
+    parser.add_argument('--output-dir', type=Path, default=OUT, help='Destination for regenerated figures')
+    args=parser.parse_args()
+    COLUMN=args.column
+    OUT=args.output_dir
     main()

@@ -1,0 +1,3 @@
+# Plotting versions used for the report. The validator uses only Python.
+numpy==2.2.4
+matplotlib==3.10.1
