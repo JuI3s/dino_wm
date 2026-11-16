@@ -77,3 +77,25 @@ The lookahead dataset does contain complete actions and trajectories.
   denormalization from the released dataset statistics. It rejected temporary
   corrupted copies with a missing goal, changed trajectory, incorrect restart
   selection, shifted prediction depth, or changed shared CEM prefix.
+
+
+## Completed prediction/search evaluation — 16 November 2026
+
+- All 20 paired goals completed, giving 240 primary outcomes, 320 recorded CEM
+  plans including extra restarts, and 20 independent random sequences. Every
+  runner/model/simulator source hash matches the protocol saved before the run.
+- The saved-data audit passed for all returned action shapes, normalization,
+  path lengths, initial states, distances, success flags, cost-component sums,
+  search settings, shared CEM prefixes, prediction depths, and restart choices.
+  This checks internal record consistency. Recomputing feature costs requires
+  checkpoint replay; the audit does not claim to rerun every prediction.
+- Regenerated three PDF/PNG figure pairs from the full dataset. The plotter's
+  recomputed summary equals the versioned summary exactly. All plots use the
+  complete 20-goal evaluation; smoke and partial-preview results are excluded.
+- All earlier saved-data audits still pass. No earlier measured record changed.
+- Built the nine-page report with LaTeX twice, with no warnings, overfull boxes,
+  or unresolved references. Inspected every rendered page and revised the last
+  page so the conclusion remains together. The three new plots are in Results
+  Sections 5.4–5.6, with clear single-plan labels and uncertainty in the text.
+- The report preserves the unresolved causal question: these single-plan
+  comparisons do not reproduce the earlier closed-loop horizon downturn.

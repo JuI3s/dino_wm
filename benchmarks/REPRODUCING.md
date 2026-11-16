@@ -12,7 +12,7 @@ The audit needs only Python 3.11 or newer:
 python3 -m benchmarks.validate_results
 ```
 
-It checks the recorded optimizer, feedback, caching, lookahead, and equal-budget comparisons.
+It checks the recorded optimizer, feedback, caching, lookahead, equal-budget, and prediction/search comparisons.
 The lookahead check includes all 80 complete trajectories and their timings.
 The older optimizer and feedback records omit raw paths. Their aggregate
 metrics can be recomputed, but historical cache path equality and intermediate
@@ -27,9 +27,10 @@ python -m pip install -r benchmarks/analysis_requirements.txt
 python -m benchmarks.plot_report --column --output-dir demo_outputs/reproduced/figures
 python -m benchmarks.plot_lookahead --output-dir demo_outputs/reproduced/figures
 python -m benchmarks.plot_compute_budget --output-dir demo_outputs/reproduced/figures
+python -m benchmarks.plot_planning_diagnostics --output-dir demo_outputs/reproduced/figures
 ```
 
-The lookahead and compute-budget plotters also write their recomputed summary
+The lookahead, compute-budget, and diagnostic plotters also write their recomputed summary
 JSON files into the output directory. Its values should match the versioned summary exactly.
 PNG/PDF rendering can vary with fonts and plotting-library versions.
 
@@ -148,3 +149,27 @@ runner, controller, and CEM source; changes require a new output directory.
 Fixed time allowances do not guarantee identical round counts across reruns
 on the same hardware. Device load can change the trajectories as well as the
 timing. For auditing the recorded findings, use the versioned run records.
+
+## 5. Diagnose prediction error and search difficulty
+
+The [diagnostic protocol](PLANNING_DIAGNOSTICS.md) compares two horizons on
+20 fresh goals. It evaluates complete returned plans, wider and deeper CEM,
+four restarts, and CEM using simulator predictions. A separate error test
+compares uninterrupted and observation-refreshed predictions. These are
+single-plan outcomes, not closed-loop MPC success rates.
+
+```bash
+python -m unittest discover -s tests -p 'test_planning_diagnostics.py' -v
+PYTORCH_ENABLE_MPS_FALLBACK=1 python -m benchmarks.planning_diagnostics \
+  --assets "$WALL_ASSETS" --output demo_outputs/planning_diagnostics
+python -m benchmarks.plot_planning_diagnostics \
+  --protocol demo_outputs/planning_diagnostics/protocol.json \
+  --runs demo_outputs/planning_diagnostics/runs.json \
+  --normalization demo_outputs/planning_diagnostics/normalization.json \
+  --output-dir demo_outputs/planning_diagnostics/figures
+```
+
+The default plotting normalization file contains the released checkpoint's
+dataset statistics. All settings use those same assets. Repeating the sweep
+command resumes at the first incomplete paired goal. The protocol saves
+source hashes and rejects a changed configuration on resume.

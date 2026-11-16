@@ -19,12 +19,15 @@ The model stays fixed throughout the experiments.
 | Observation caching | 17.0% less time per plan, with identical recorded actions and trajectories in the paired comparison |
 | Lookahead length | Success is 35%, 70%, 95%, and 85% at 5, 15, 25, and 40 actions; 40 actions uses about 2.5 times the total planning time of 25 |
 | Optimizer variants | Standard CEM reaches 14/20 goals, move blocking 12/20, and CEM with proximal refinement 11/20 |
+| Prediction and search diagnostics | At 40 actions, 16 CEM rounds reach 10/20 goals versus 3/20 with four; simulator scoring reaches 15/20. These are single-plan outcomes |
 | Equal decision-time allowances | With 25-action lookahead, success is 10/20, 13/20, and 13/20 at 1, 2, and 4 seconds; predicted cost continues to improve |
 
 Each main comparison uses its own paired 20-goal set. Caching uses eight paired
 goals. Timing comparisons are within each experiment. These measurements are
 for the course-project settings, not a reproduction of the paper's larger-budget
-benchmark. The cause of the lookahead downturn remains an open question.
+benchmark. The diagnostics show accumulated prediction error and gains from
+more search. They do not reproduce the earlier closed-loop lookahead downturn,
+whose cause remains an open question.
 
 <img src="benchmarks/results/report_figures/lookahead_tradeoff.png" alt="Success and planning time across four lookahead lengths on 20 paired goals" width="420">
 
@@ -33,6 +36,13 @@ time and overruns as well as nominal allowances. It tests optimization under
 a shared time target per decision; it does not equalize total episode time.
 
 <img src="benchmarks/results/report_figures/compute_budget_tradeoff.png" alt="Success under shared decision-time allowances and actual measured compute" width="420">
+
+[The prediction and search study](benchmarks/PLANNING_DIAGNOSTICS.md) retains
+all 240 primary outcomes on 20 fresh paired goals. At 40 actions, refreshing
+predictions from actual observations reduces error from 0.326 to 0.0216 along
+the same CEM plans. The report includes three new measured figures in Results.
+
+<img src="benchmarks/results/report_figures/prediction_error_diagnostic.png" alt="Uninterrupted and refreshed prediction error across rollout depth on 20 paired goals" width="420">
 
 Quick audit of the committed measurements, without a checkpoint or GPU:
 

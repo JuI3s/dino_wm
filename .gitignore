@@ -9,3 +9,4 @@ report/build/
 report/figures/*.png
 report/figures/lookahead_summary.json
 report/figures/compute_budget_summary.json
+report/figures/planning_diagnostics_summary.json

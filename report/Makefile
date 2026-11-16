@@ -15,6 +15,7 @@ figures:
 	cd .. && $(PYTHON) -m benchmarks.plot_report --column --output-dir report/figures
 	cd .. && $(PYTHON) -m benchmarks.plot_lookahead --output-dir report/figures
 	cd .. && $(PYTHON) -m benchmarks.plot_compute_budget --output-dir report/figures
+	cd .. && $(PYTHON) -m benchmarks.plot_planning_diagnostics --output-dir report/figures
 
 clean:
 	rm -rf build

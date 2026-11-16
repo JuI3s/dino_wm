@@ -26,7 +26,11 @@ checkpoint below gives a reviewer concrete evidence to assess.
 | 16 | `efdc8eb` | Fixed decision-time experiment and CEM deadline tests | Separate the time allowance from horizon length and verify stopping behavior |
 | 17 | `5ea087e` | Budget audits and optimization diagnostics | Check actual time usage, every CEM round, and paired first-decision costs |
 | 18 | `0370cd4` | Complete 180-episode equal-budget results | Recover success counts, model-cost improvement, unused time, and all overruns |
-| 19 | Current report commit | Equal-budget Results section and updated reproduction guide | Rebuild the seven-page report and connect every new figure to measured records |
+| 19 | `9479620` | Equal-budget Results section and updated reproduction guide | Rebuild the seven-page report and connect every new figure to measured records |
+| 20 | `95d61e6` | Fixed prediction/search protocol, simulator backend, and alignment tests | Verify original CEM updates, simulator transitions, and refreshed prediction indexing |
+| 21 | `c05abdd` | Returned-plan audits and diagnostic plots | Distinguish predicted goal cost, realized goal cost, and prediction error |
+| 22 | `36a7191` | All 240 primary diagnostic outcomes and three measured figures | Recover paired effects, retained failures, and exploratory uncertainty intervals |
+| 23 | Current report commit | Diagnostic Results sections and updated reproducibility guide | Rebuild the nine-page report and distinguish single-plan evidence from MPC conclusions |
 
 Inspect any stage with `git show --stat <commit>` and `git show <commit>`.
 The commands below run from the current branch, which contains all dependencies.
@@ -43,7 +47,8 @@ The [reproduction guide](REPRODUCING.md) gives environment setup and full runs.
 | E. Feedback and efficiency | Audit feedback and caching summaries | Recover 11/20 versus 16/20 successes and the 17.0% caching time reduction; distinguish total episode time from per-plan time |
 | F. Lookahead and compute | Audit all 80 records in `lookahead_runs.json` | Recover 7/20, 14/20, 19/20, and 17/20 successes; explain the 25-to-40-action tradeoff without claiming a proven failure mechanism |
 | G. Equal planning-time allowances | Audit all 180 budgeted episodes and run the CEM budget tests | Recover the 10/20, 13/20, 13/20 plateau for 25-action lookahead; distinguish nominal allowance, actual usage, and total episode time |
-| H. Reproducibility and presentation | Run the audit, regenerate figures into a separate directory, and build the PDF | Obtain matching summary values and a readable report with figures in the corresponding Results subsections |
+| H. Prediction and search | Audit `planning_diagnostics_runs.json` and run the diagnostic tests | Recover accumulated error and search gains while preserving uncertainty about the closed-loop downturn |
+| I. Reproducibility and presentation | Run the audit, regenerate figures into a separate directory, and build the PDF | Obtain matching summary values and a readable report with figures in the corresponding Results subsections |
 
 A short review session can run:
 
@@ -53,6 +58,7 @@ python -m examples.cache_observation
 python -m benchmarks.plot_report --column --output-dir demo_outputs/review/figures
 python -m benchmarks.plot_lookahead --output-dir demo_outputs/review/figures
 python -m benchmarks.plot_compute_budget --output-dir demo_outputs/review/figures
+python -m benchmarks.plot_planning_diagnostics --output-dir demo_outputs/review/figures
 make -C report
 ```
 
@@ -86,7 +92,7 @@ and rotate setting order by goal.
 - The lookahead and equal-budget comparisons include every action and position,
   per-call times, protocols, summaries, and software manifests. These records support
   the full trajectory consistency audit in `benchmarks.validate_results`.
-- The report rebuilds from its versioned vector figures. Six numerical figures
+- The report rebuilds from its versioned vector figures. Nine numerical figures
   can also be regenerated from the saved JSON. The two-example proximal
   trajectory figure is an archived asset from the original simulator videos.
 - Timing varies across hardware and runtime conditions. Earlier measurements
@@ -102,3 +108,12 @@ The equal-budget protocol was committed before its evaluation began. It uses
 per-round traces make the stopping policy auditable. A hardware-dependent
 time allowance can produce different round counts on a new run, even with
 the same random seeds.
+
+The prediction/search setup was committed before the full 20-goal evaluation.
+All 240 primary outcomes completed with matching source hashes. Complete
+records include 320 returned CEM plans (including additional restarts) and 20
+random sequences. The analyzer checks saved-data consistency; replaying feature
+predictions requires the checkpoint. No settings were chosen from intermediate
+evaluation outcomes. The setup, analysis, results, and final report are separate
+commits. This study executes complete plans without feedback, so its success
+counts cannot be interpreted as closed-loop MPC performance.

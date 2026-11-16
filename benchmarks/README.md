@@ -287,3 +287,24 @@ and reproduction commands. Regenerate its plots with:
 ```bash
 python -m benchmarks.plot_compute_budget --output-dir demo_outputs/reproduced/figures
 ```
+
+
+## Prediction error and search effort
+
+The [diagnostic study](PLANNING_DIAGNOSTICS.md) tests 20 fresh paired goals at
+25- and 40-action horizons. It compares fixed-sequence prediction errors,
+wider/deeper CEM, four restarts, and simulator predictions with the same
+feature-based objective. Each returned plan is executed completely, without
+replanning. All 240 primary outcomes and the extra restart plans are retained.
+
+At 40 actions, increasing CEM from four to 16 rounds raises single-plan success
+from 3/20 to 10/20. Simulator scoring with 16 rounds reaches 15/20. Prediction
+MSE along baseline CEM plans is 0.326 for uninterrupted rollout and 0.0216
+with actual observations supplied before each chunk. The report includes
+paired uncertainty intervals and three plots in Results Sections 5.4–5.6.
+These diagnostics show accumulated error and limited search effort, but do
+not establish the cause of the earlier closed-loop horizon downturn.
+
+```bash
+python -m benchmarks.plot_planning_diagnostics --output-dir demo_outputs/reproduced/figures
+```

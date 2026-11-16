@@ -6,6 +6,8 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=black]{hyperref}
 \usepackage{titlesec,fancyhdr,titling,needspace,flushend}
+\captionsetup{hypcap=false}
+\hypersetup{pdftitle={Better Planning with a Fixed Visual World Model},pdfsubject={Course project: planning, prediction error, search effort, and observation caching}}
 \setlength{\droptitle}{-28pt}
 \titleformat{\section}{\sffamily\bfseries\large}{\thesection}{0.5em}{}
 \titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection}{0.5em}{}
@@ -26,12 +28,12 @@
 \maketitle
 \fontsize{9.5}{10.8}\selectfont\raggedbottom
 \thispagestyle{fancy}
-\section*{Abstract}We study how controller design affects planning with a fixed DINO-WM checkpoint on the Wall task. Replanning every five physical actions increases success from $55\%$ to $80\%$ on $20$ paired goals, while total planning time increases by about $3.2$ times. With fixed CEM settings on $20$ new goals, increasing lookahead from five to $25$ actions raises success from $35\%$ to $95\%$. Extending it to $40$ actions reduces success to $85\%$ at higher cost. We then compare lookahead under common decision-time allowances on $20$ further goals. For $25$-action lookahead, increasing the allowance from one to two seconds raises success from $10/20$ to $13/20$. Four seconds improves the predicted goal cost further but leaves success at $13/20$. We report actual time and deadline overruns alongside the allowances. Observation caching reduces per-plan time by $17.0\%$ across eight paired goals, with identical recorded actions and trajectories. Standard CEM also outperforms the tested move-blocking and proximal-refinement variants on a separate $20$-goal set. Together, these experiments show how feedback, horizon length, optimization effort, and feature reuse affect a fixed planning system.
+\section*{Abstract}We study planning with a fixed DINO-WM checkpoint on the Wall task. Replanning every five physical actions increases success from $55\%$ to $80\%$ on $20$ paired goals, while total planning time increases by about $3.2$ times. On $20$ new goals, extending lookahead from five to $25$ actions raises success from $35\%$ to $95\%$. Extending it to $40$ actions reduces success to $85\%$ at higher cost. Under common decision-time allowances, more optimization lowers predicted cost but success can plateau. We then test prediction error and search effort on $20$ further goals. For fixed $40$-action CEM plans, uninterrupted prediction error is about $15$ times the error of predictions refreshed from actual observations. Increasing CEM from four to $16$ rounds raises single-plan success from $3/20$ to $10/20$. Using simulator predictions at $16$ rounds reaches $15/20$. These diagnostics reveal accumulated error and limited search effort, while leaving the cause of the earlier closed-loop downturn unresolved. Observation caching reduces per-plan time by $17.0\%$ across eight paired goals with identical recorded behavior. Standard CEM also outperforms the tested move-blocking and proximal-refinement variants. All experiments keep the learned checkpoint fixed.
 
 \section{Introduction}
 A learned world model predicts what will happen when an agent takes an action. By comparing predicted outcomes with a goal, a controller can plan for new goals using the same model. Its performance depends on how it searches for actions, when it incorporates new observations, and how efficiently it evaluates candidate plans.
 
-We keep the learned model fixed and ask five practical questions:
+We keep the learned model fixed and ask six practical questions:
 \begin{enumerate}
 \setlength{\itemsep}{2pt}
 \setlength{\parskip}{0pt}
@@ -39,6 +41,7 @@ We keep the learned model fixed and ask five practical questions:
 \item Does observing and replanning more often improve success?
 \item Does looking farther ahead improve success enough to justify the extra planning time?
 \item With the same planning time available, how should we divide effort between longer lookahead and more optimization?
+\item How much do accumulated prediction error and limited search affect the plans?
 \item Can we avoid repeatedly encoding the same observation?
 \item Do simpler action sequences or gradient-based refinement make the optimizer more effective?
 \end{enumerate}
@@ -79,7 +82,7 @@ Unless stated otherwise, each plan looks ahead five chunks, with five physical a
 \subsection{Trajectory optimization with CEM}
 Following DINO-WM [1], we use the cross-entropy method (CEM) to minimize the terminal visual and position feature error $J(U)$ in Eq.~\eqref{eq:cost}. CEM searches over action sequences by repeatedly sampling candidates and fitting its sampling distribution to the lowest-cost sequences. Further background on CEM for planning is given in [2].
 
-Unless a time allowance is specified, each planning call runs four rounds with $32$ candidate plans per round. Both feedback controllers plan $25$ physical actions ahead using these settings. One executes all $25$ actions before replanning, while the other executes five and replans from a fresh observation. Both use observation caching.
+The default planning call runs four rounds with $32$ candidate plans per round. The time-budget and diagnostic experiments vary this search effort. Both feedback controllers plan $25$ physical actions ahead using these settings. One executes all $25$ actions before replanning, while the other executes five and replans from a fresh observation. Both use observation caching.
 
 \subsection{Planning under a time budget}
 We define the compute budget as the time available for one planning decision on the same hardware. A longer horizon makes each candidate more expensive to evaluate, leaving less time to improve the action sequence. With $N=16$ candidates per round, a simple approximation is
@@ -90,6 +93,18 @@ T_H(K)\approx T_{\mathrm{encode}}+K\,T_{\mathrm{round}}(H,16).
 The first term covers observation preprocessing and encoding. Here $K$ is the number of CEM rounds and $H$ is the prediction horizon. Under a time allowance $B$, shorter horizons can usually complete more rounds.
 
 We measure elapsed time during planning. After the first round, another round starts only if its estimated duration fits before the deadline. The estimate is $1.1$ times the longest of the last three round durations. We always finish one round to obtain a plan. A running GPU batch can exceed the allowance, so we record actual time and overruns. We retain the cost in Eq.~\eqref{eq:cost} and the same CEM update and output rule.
+
+\subsection{Prediction and search diagnostics}
+We hold a proposed action sequence fixed and execute it in the simulator. At chunk $h$, let $z_h$ be the features encoded from the actual observation and $\hat z_h$ the uninterrupted model prediction. Let $f$ denote a one-chunk model prediction and $\ell$ the visual-plus-proprioceptive feature distance used in Eq.~\eqref{eq:cost}. We compare
+\begin{equation}
+\begin{aligned}
+e_h^{\mathrm{free}}&=\ell(\hat z_h,z_h),\\
+e_h^{\mathrm{refresh}}&=\ell(f(z_{h-1},u_{h-1}),z_h).
+\end{aligned}\label{eq:prediction-test}
+\end{equation}
+The refreshed prediction starts from the actual preceding observation. Both modes receive the same actions and use the checkpoint's one-observation history. We test random sequences and CEM-selected plans separately.
+
+To test search difficulty, we increase CEM's candidate count, rounds, or independent starts. We score each returned plan with both learned predictions and its actual terminal observation. A further comparison uses simulator predictions inside CEM while retaining the same feature-based goal cost, sampling update, and returned mean. This controls the source of predicted outcomes without changing the optimizer or its objective.
 
 \subsection{Observation caching}
 At replanning call $r$, let $O_r$ be the preprocessed observation history and $O_g$ the goal observation. The deterministic observation encoder $E$ contains both the visual and proprioceptive encoders. We encode these observations once at the start of each planning call:
@@ -146,13 +161,15 @@ The initial step size $\eta=10$. Backtracking rejects increases in the combined 
 \section{Experimental Design}
 \textbf{Environment and checkpoint.} Experiments use the original Wall simulator, original data normalization, the released epoch-65 checkpoint, and a frozen DINOv2 ViT-S/14 encoder. The checkpoint remains fixed throughout evaluation. An episode succeeds when the agent is within 4.5 simulator units of its goal. This evaluation uses position distance, while planning uses errors between encoded features.
 
-\textbf{Shared controls.} All methods receive identical start/goal pairs within each comparison and at most 15 executed chunks (75 physical actions). The horizon is five chunks except in the lookahead and time-budget experiments. The inputs are images and x-y position. Candidate plans are evaluated through the learned model, and the simulator advances only when the controller executes actions.
+\textbf{Shared controls.} All closed-loop comparisons use identical start/goal pairs within each comparison and at most 15 executed chunks (75 physical actions). The horizon is five chunks except in the lookahead, time-budget, and diagnostic experiments. The inputs are images and x-y position. In the closed-loop comparisons, candidate plans are evaluated through the learned model, and the simulator advances only when the controller executes actions.
 
 \textbf{Paired evaluation.} Pilot seeds are 1, 100, 199, 298, and 397. The optimizer comparison uses 20 held-out goals with seeds $1001+99i$, $i=0,\ldots,19$. The feedback comparison uses a separate 20-goal set with seeds $20001+99i$. Settings were fixed after the pilot runs. The feedback goals were selected before evaluation, without further tuning.
 
 \textbf{Lookahead experiment.} We test horizons of $1$, $3$, $5$, and $8$ chunks, corresponding to $5$, $15$, $25$, and $40$ physical actions. Every controller executes five actions before replanning. The four settings use the same $20$ new goals with seeds $30001+99i$, the same CEM settings, and the same $75$-action execution limit. We rotate setting order across goals. Longer horizons require more predictions per candidate plan.
 
 \textbf{Equal-budget experiment.} We compare $1$, $2$, and $4$ seconds per decision with lookaheads of $5$, $25$, and $40$ physical actions. All nine settings use the same $20$ fresh goals, with seeds $40001+99i$. Each CEM round samples $16$ plans. Every controller executes five actions before replanning, with a $75$-action limit. Settings rotate by goal. We save the protocol before evaluation and retain every outcome.
+
+\textbf{Single-plan diagnostics.} A separate $20$-goal set uses seeds $50001+99i$ and lookaheads of $25$ and $40$ physical actions. Baseline CEM uses $32$ candidates and four rounds. Wider search uses $128$ candidates, deeper search uses $16$ rounds, and the restart condition runs baseline CEM four times and selects the returned plan with lowest predicted cost. The three expanded searches each evaluate $512$ candidates. Selecting among four returned plans requires four additional model scores. Candidate counts are fixed, without matching wall-clock time. We also run four and $16$ rounds with simulator predictions. Each returned plan is executed in full, so these success counts refer to a single plan. All normalized actions, actual trajectories, and returned-plan costs are saved. Prediction-error tests use the $40$-action baseline plan and an independent Gaussian sequence per goal. Exploratory $95\%$ intervals use $2{,}000$ paired-goal bootstrap resamples, without adjustment for multiple comparisons.
 
 \textbf{Timing.} We measure planning time per episode and per call. For the budget experiment, the clock includes preprocessing, observation encoding, and optimization. Device synchronization ensures that GPU work finishes before a timing is recorded. Simulation and video output are excluded. Equal per-decision allowances can lead to different total episode times because controllers may reach the goal after different numbers of decisions. Compare timings within each experiment, since software and runtime conditions differ across runs.
 
@@ -247,6 +264,45 @@ For $25$-action lookahead, increasing the allowance from one to two seconds rais
 
 Actual compute differs from the allowance. Of $2{,}100$ planning calls, $154$ exceed their target. The one-second, $40$-action setting accounts for $134$ of these overruns across $266$ calls. The largest overrun is $3.67$ seconds. Other calls leave time unused because another complete round would not fit. A hard deadline was not enforced. Figure~\ref{fig:budget} and the table show actual time alongside the target.
 
+\Needspace{460pt}
+\subsection{Prediction error over longer rollouts}
+We execute fixed action sequences on $20$ new goals and compare uninterrupted model predictions with predictions refreshed from the actual observation before each five-action chunk. This tests prediction accuracy along the same actions, without changing the plan.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/prediction_error_diagnostic.pdf}
+\captionof{figure}{Prediction error grows with depth when the model repeatedly uses its own predictions. Refreshing from actual observations keeps one-chunk error much smaller. Both modes receive the same actions. Lines show means over $20$ goals and bands show exploratory $95\%$ bootstrap intervals.}\label{fig:prediction-error}
+\end{minipage}\par\smallskip
+
+At $40$ actions, mean error is $0.166$ for uninterrupted random-action rollouts and $0.0249$ with refreshed observations. For CEM-selected plans, the corresponding errors are $0.326$ and $0.0216$, a ratio of about $15$. The paired error differences have $95\%$ intervals of $[0.082,0.224]$ for random actions and $[0.191,0.420]$ for CEM plans.
+
+These results support error accumulation along both action families. Refreshing also returns the model to actual observation features. The comparison measures the effect of that correction and does not by itself identify which errors cause task failures.
+
+\Needspace{460pt}
+\subsection{Increasing CEM search effort}
+On the same goals, we compare four ways to search with the learned model. Baseline uses $32$ candidates and four rounds. Wider search uses $128$ candidates, deeper search uses $16$ rounds, and four starts selects the lowest predicted-cost plan from four baseline searches. Every returned plan is executed in full. Success therefore means reaching the goal at the end of one plan.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/cem_search_diagnostic.pdf}
+\captionof{figure}{Mean predicted and realized terminal feature costs for the returned CEM plans on $20$ paired goals. Realized cost uses the actual terminal observation. Wider, deeper, and four-start searches each evaluate $512$ candidates, compared with $128$ for baseline.}\label{fig:cem-search}
+\end{minipage}\par\smallskip
+
+Increasing from four to $16$ rounds raises success from $2/20$ to $9/20$ at $25$ actions and from $3/20$ to $10/20$ at $40$ actions. Mean realized cost falls by $0.315$ and $0.251$, with paired $95\%$ intervals of $[0.116,0.543]$ and $[0.062,0.451]$. Wider search and four starts each reach $3/20$ at $25$ actions and $7/20$ at $40$ actions. Additional rounds give the largest observed improvement among these allocations.
+
+More search does not improve every plan. At $40$ actions, deeper search lowers mean predicted cost from $0.895$ to $0.330$, but four goals have a lower predicted cost and a higher realized cost. Search effort limits the baseline, while prediction errors remain relevant after optimization.
+
+\Needspace{480pt}
+\subsection{Planning with simulator predictions}
+We replace learned predictions inside CEM with simulator outcomes. The feature-based goal cost, CEM update, and returned mean remain the same. This isolates the prediction source while keeping the planning objective fixed.
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}\centering
+\includegraphics[width=.97\columnwidth]{figures/simulator_oracle_diagnostic.pdf}
+\captionof{figure}{Single-plan results using learned or simulator predictions on the same $20$ goals. Both use terminal feature cost to choose actions. Simulator scoring removes learned rollout error, while CEM still has to find a useful sequence. All success counts are measured after full-plan execution.}\label{fig:simulator-oracle}
+\end{minipage}\par\smallskip
+
+With $16$ rounds and $40$ actions, simulator scoring reaches $15/20$ goals, compared with $10/20$ for learned scoring. It gains six paired successes and loses one. Mean realized cost falls from $0.407$ to $0.243$. The paired reduction is $0.164$, with a $95\%$ interval of $[-0.019,0.334]$, so the cost advantage remains uncertain in this sample. At $25$ actions, success is $11/20$ with simulator scoring and $9/20$ with learned scoring.
+
+Even with simulator predictions, increasing from four to $16$ rounds raises $40$-action success from $4/20$ to $15/20$. Accurate predictions alone do not remove the search limitation. Every tested setting reaches at least as many goals at $40$ actions as at $25$ actions. The paired comparisons of how horizon affects learned and simulator planning also have intervals spanning zero. These single-plan diagnostics do not reproduce or explain the earlier closed-loop downturn.
+
 \Needspace{420pt}
 \subsection{Reusing observation features}
 We compare planning with and without caching on the same eight goals. Caching computes the current observation features once and reuses them while evaluating candidate plans.
@@ -288,19 +344,23 @@ Move blocking has a slightly lower average final distance than CEM, despite reac
 
 Before this comparison, we tried gradient descent starting from zero actions. It failed to reach the goal in all five initial trials. Adding the action penalties and proximal updates also failed in two initial trials. We then used CEM to find a starting plan for refinement. The $20$-goal comparison above evaluates that choice on a separate set of goals.
 
+\raggedend
 \section{Discussion and Limitations}
 Replanning more often improves success in the feedback comparison. With the same CEM settings per plan, fresh feedback raises the success count and reduces the number of executed actions. The additional planning time matters in practice. In the lookahead sweep, a $25$-action horizon achieves the highest success, while a $40$-action horizon takes more time and reaches fewer goals. The time-budget experiment holds the feedback interval fixed and varies how much optimization fits at each horizon. A $25$-action horizon achieves the highest success, with a tie at one second. Increasing its allowance beyond two seconds improves sampled costs but does not increase success on these goals. A comparison with equal total episode compute would additionally test how to divide time between search and feedback.
+
+The diagnostics give separate evidence about prediction and search. Uninterrupted prediction errors accumulate, and additional CEM rounds improve actual outcomes at both horizons. Simulator scoring produces better observed results at the larger search budget, although uncertainty remains substantial. Longer horizons also allow more executed actions in these single-plan tests. The results do not assign the earlier MPC downturn to one mechanism. A direct follow-up would repeat the closed-loop horizon comparison with stronger CEM and simulator predictions on the same goals.
 
 Caching offers a complementary improvement. It reduces repeated encoder work while preserving the recorded behavior, making it useful across either feedback schedule. The measured speedup also shows that candidate dynamics predictions remain a substantial part of planning cost.
 
 The optimizer results suggest that reducing the search dimension or adding local refinement requires care. Move blocking changes the available action sequences and their sampling distribution. Proximal refinement favors smaller and smoother controls. These choices may help some routes and hinder others, as the paired successes and failures illustrate.
 
-Our evaluation covers one task, one checkpoint, and 20 paired goals per main comparison. Repeated optimizer seeds, additional tasks, and changed dynamics would give a stronger picture of robustness. Timings were measured on an Apple M2 Pro. Planning times varied during the lookahead sweep, so the reported averages describe this desktop run. The lookahead and time-budget sweeps use PyTorch 2.6 with MPS and CPU fallback enabled. The other comparisons use previously saved project logs. Time-budget outcomes also depend on device load, which changes how many optimization rounds finish. The recorded overruns prevent interpreting the smallest allowance as a hard deadline. Each setting uses one optimizer seed per goal and $20$ goals. Repeated runs are needed to assess robustness.
+Our evaluation covers one task, one checkpoint, and 20 paired goals per main comparison. Repeated optimizer seeds, additional tasks, and changed dynamics would give a stronger picture of robustness. Timings were measured on an Apple M2 Pro. Planning times varied during the lookahead sweep, so the reported averages describe this desktop run. The lookahead, time-budget, and diagnostic studies use PyTorch 2.6 with MPS and CPU fallback enabled. The earlier comparisons use previously saved project logs. Time-budget outcomes also depend on device load, which changes how many optimization rounds finish. The recorded overruns prevent interpreting the smallest allowance as a hard deadline. Most settings use one optimizer seed per goal. The diagnostic restart condition uses four, selected by predicted cost. Repeated evaluations would better characterize search variability. Bootstrap intervals in the diagnostic study are exploratory. Simulator scoring is an evaluation tool that assumes access to the true dynamics.
 
 A useful next experiment is adaptive feedback. The controller could observe every chunk and replan when the prediction error exceeds a threshold chosen on pilot goals. New paired goals would allow comparison with both fixed intervals using success, physical actions, replan count, and total inference time, including the extra observation encodings. Adaptive feedback and an equal-total-episode-compute comparison remain future experiments.
 
+\newpage
 \section{Conclusion}
-With the DINO-WM checkpoint fixed, more frequent replanning improves success in the tested Wall setting at a higher inference cost. In the lookahead comparison, a $25$-action horizon achieves the highest success, while extending the horizon to $40$ actions costs more and reaches fewer goals. Under shared decision-time allowances, longer search improves the predicted objective, but success can plateau. Observation caching reduces planning time with unchanged recorded actions and trajectories. CEM achieves the highest success among the tested trajectory optimizers. Together, these experiments show how controller design and implementation efficiency affect the performance of a learned world model.
+With the DINO-WM checkpoint fixed, more frequent replanning improves success in the tested Wall setting at a higher inference cost. In the lookahead comparison, a $25$-action horizon achieves the highest success, while extending the horizon to $40$ actions costs more and reaches fewer goals. Under shared decision-time allowances, longer search improves the predicted objective, but success can plateau. The single-plan diagnostics show accumulated prediction error and gains from additional CEM rounds. They leave the cause of the closed-loop horizon downturn open. Observation caching reduces planning time with unchanged recorded actions and trajectories. Standard CEM achieves the highest success among the tested move-blocking and proximal-refinement alternatives.
 
 \section*{References}
 {\small [1] Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto. \emph{DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning.} arXiv:2411.04983, 2024; revised 2025. \url{https://arxiv.org/abs/2411.04983}.}
@@ -310,7 +370,7 @@ With the DINO-WM checkpoint fixed, more frequent replanning improves success in 
 {\small [3] Neal Parikh and Stephen Boyd. \emph{Proximal Algorithms.} Foundations and Trends in Optimization, 1(3):123-231, 2014. \url{https://web.stanford.edu/~boyd/papers/prox_algs.html}.}
 
 \subsection*{Evidence and reproducibility note}
-Project source: local \texttt{dino\_wm} repository, \path{benchmarks/README.md}, and saved \texttt{results/} protocols and summaries for feedback, lookahead, time-budget, optimizer, and caching comparisons. Author, course, and institution details remain to be added. Revised 16 November 2026. The benchmark README contains reproduction commands and the saved environment manifest records package versions. The layout follows a two-column academic format.
+Project source: local \texttt{dino\_wm} repository, \path{benchmarks/README.md}, and saved \texttt{results/} protocols and summaries for feedback, lookahead, time-budget, prediction/search diagnostics, optimizer, and caching comparisons. Author, course, and institution details remain to be added. Revised 16 November 2026. The benchmark README contains reproduction commands and the saved environment manifest records package versions. The layout follows a two-column academic format.
 
 
 \end{document}
