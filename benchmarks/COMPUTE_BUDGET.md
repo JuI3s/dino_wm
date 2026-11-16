@@ -103,3 +103,54 @@ admission, work counts, and repeated first-round costs. It also saves 95%
 Wilson intervals for the success proportions. The main figure shows measured
 points and connecting lines without a fitted curve. The additional diagnostic
 figure shows budget usage, completed rounds, and first-decision cost reduction.
+
+## Completed equal-budget comparison
+
+All 180 episodes completed: 20 new paired goals, three lookahead lengths, and
+three decision-time allowances. The full trajectory and optimization audit
+passes. Each CEM round samples 16 plans, and all settings replan after five
+physical actions.
+
+| Allowance (s) | Lookahead (actions) | Goals reached | Actual s/call | Rounds/call | First-decision cost ratio | Calls over allowance |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5 | 4/20 | 0.918 | 7.58 | 0.779 | 1/252 |
+| 1 | 25 | 10/20 | 0.785 | 1.31 | 0.937 | 13/228 |
+| 1 | 40 | 10/20 | 0.972 | 1.00 | 1.000 | 134/266 |
+| 2 | 5 | 5/20 | 1.920 | 16.74 | 0.762 | 0/238 |
+| 2 | 25 | 13/20 | 1.621 | 3.08 | 0.725 | 0/205 |
+| 2 | 40 | 9/20 | 1.415 | 1.61 | 0.818 | 5/259 |
+| 4 | 5 | 7/20 | 3.921 | 33.93 | 0.760 | 0/214 |
+| 4 | 25 | 13/20 | 3.639 | 7.25 | 0.488 | 0/195 |
+| 4 | 40 | 12/20 | 3.390 | 4.11 | 0.681 | 1/243 |
+
+For 25-action lookahead, increasing the allowance from one to two seconds
+raises success from 10/20 to 13/20. Four seconds still reaches 13/20, while the
+mean first-decision cost ratio improves from 0.725 to 0.488. This illustrates
+that further optimization of the model objective can plateau in task success.
+The cost ratio measures the lowest sampled candidate cost relative to the
+first-round minimum, averaged over goals. The returned CEM mean is not scored
+by this diagnostic.
+
+At one second, 25- and 40-action lookahead tie at 10/20, but succeed on
+different goals (four wins and four losses for 40 versus 25). At two seconds,
+40 actions has three wins and seven losses versus 25. At four seconds, it has
+three wins and four losses. These are descriptive results from one optimizer
+seed per goal and setting. The summary also includes Wilson intervals.
+
+The allowances are soft time targets. There are 154 overruns among 2,100
+planning calls, including 134 of 266 calls for 40-action lookahead at one
+second. The largest overrun is 3.674 seconds. Other calls leave time unused
+because the next full round does not fit. Actual mean time and budget usage
+are plotted alongside nominal allowances. This is not a strict-deadline
+benchmark or an equal-total-episode-time comparison.
+
+Saved records: `results/compute_budget_protocol.json`,
+`results/compute_budget_runs.json`, `results/compute_budget_summary.json`, and
+`results/compute_budget_environment.{json,txt}`. The protocol includes source
+hashes, and the records retain every action, position, decision time, and
+round cost. The complete standard-library audit is
+`python3 -m benchmarks.validate_results`.
+
+![Success versus allotted and actual planning time](results/report_figures/compute_budget_tradeoff.png)
+
+![Budget usage and optimization progress](results/report_figures/compute_budget_diagnostics.png)

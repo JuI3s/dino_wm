@@ -60,6 +60,33 @@ class BudgetTest(unittest.TestCase):
             self.assertEqual(len(p.budget_stats['trace']), 2)
             self.assertTrue(p.budget_stats['hit_round_cap'])
 
+    def test_preprocessing_counts_toward_allowance(self):
+        p = self.planner(.35)
+        def transform(obs):
+            self.now += .06
+            return obs
+        p.preprocessor = SimpleNamespace(transform_obs=transform)
+        self.run_plan(p)
+        self.assertAlmostEqual(p.budget_stats['preparation_s'], .12)
+        self.assertEqual(p.budget_stats['rounds'], 2)
+        self.assertAlmostEqual(p.budget_stats['elapsed_s'], .32)
+
+    def test_unexpected_slow_round_reports_overrun(self):
+        original = self.wm.rollout_from_latent
+        calls = 0
+        def slowdown(*args, **kwargs):
+            nonlocal calls
+            result = original(*args, **kwargs)
+            calls += 1
+            if calls == 2:
+                self.now += .3
+            return result
+        self.wm.rollout_from_latent = slowdown
+        p = self.planner(.35)
+        self.run_plan(p)
+        self.assertEqual(p.budget_stats['rounds'], 2)
+        self.assertAlmostEqual(p.budget_stats['overrun_s'], .15)
+
     def test_invalid_budgets(self):
         for budget in [0., -1., float('inf'), float('nan')]:
             with self.assertRaises(ValueError):

@@ -1,0 +1,60 @@
+{
+  "experiment": "Equal planning-time allowance; varying lookahead and optimization rounds",
+  "horizons_chunks": [
+    1,
+    5,
+    8
+  ],
+  "budgets_s": [
+    1.0,
+    2.0,
+    4.0
+  ],
+  "seeds": [
+    40001,
+    40100,
+    40199,
+    40298,
+    40397,
+    40496,
+    40595,
+    40694,
+    40793,
+    40892,
+    40991,
+    41090,
+    41189,
+    41288,
+    41387,
+    41486,
+    41585,
+    41684,
+    41783,
+    41882
+  ],
+  "physical_actions_per_chunk": 5,
+  "execute_chunks": 1,
+  "max_chunks": 15,
+  "samples": 16,
+  "elites": 4,
+  "max_rounds": 10000,
+  "cache": true,
+  "cost": "terminal visual plus proprioceptive MSE",
+  "stopping": "Always complete one CEM round. Admit another only if 1.1 times the maximum duration of the last three rounds fits before the deadline.",
+  "timing": "Synchronized elapsed time includes preprocessing, current/goal encoding, sampling, rollout, ranking, and distribution updates. Excludes simulation and video output.",
+  "budget_scope": "Equal allowance per planning call. Actual usage and every overrun are recorded. Total episode compute can differ.",
+  "plan_output": "Final elite mean, as in fixed-round CEM; no change to objective or sampling update.",
+  "initialization": "Shift previous plan, append zeros, reset standard deviation to one at each decision.",
+  "ordering": "Cartesian product of budgets then horizons, cyclically shifted by goal index.",
+  "selection": "Fresh fixed goals; no outcome-dependent tuning. One optimizer seed per goal and setting.",
+  "device": "mps",
+  "torch_version": "2.6.0",
+  "mps_fallback": "1",
+  "platform": "macOS-14.6.1-arm64-arm-64bit",
+  "dino_revision": "85a24602099d397264d5b30461ad7f3bfd726ca1",
+  "source_sha256": {
+    "planning/cem.py": "4caa18c41e72f36f08600a569e47cc0b867127d02d1bf54b324a8de709674fe0",
+    "benchmarks/wall_control.py": "ff4b92adf33a0d69135aa3f68178cd7130f3089bbd7a936cfe1eb58d213ddf0d",
+    "benchmarks/compute_budget_sweep.py": "51b9407c114d50b214639c9af25325077d65af6ff691ca9226053f6ef7301be7"
+  }
+}

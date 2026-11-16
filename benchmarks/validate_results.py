@@ -141,6 +141,19 @@ def validate(root):
                 (stat['success_wins_vs_h5'], stat['success_losses_vs_h5']),
                 f'lookahead/{h}: paired outcomes')
     print('PASS lookahead: all 80 trajectories, timing totals, summaries, and paired outcomes')
+    if (root / 'compute_budget_protocol.json').exists():
+        from benchmarks.analyze_compute_budget import analyze
+        computed = analyze(load('compute_budget_protocol.json'), load('compute_budget_runs.json'))
+        saved_budget = load('compute_budget_summary.json')
+        require(len(computed) == len(saved_budget), 'compute budget: summary count')
+        for actual, saved_stat in zip(computed, saved_budget):
+            require(actual.keys() == saved_stat.keys(), 'compute budget: summary fields')
+            for field, value in actual.items():
+                if isinstance(value, (float, int)):
+                    close(value, saved_stat[field], f'compute budget/{field}')
+                else:
+                    require(value == saved_stat[field], f'compute budget/{field}')
+        print('PASS compute budget: all trajectories, decision times, optimization rounds, and summaries')
     print('Scope: historical raw cache paths and matched-boundary feedback checks are not '
           'revalidated; those raw trajectories were not versioned.')
 

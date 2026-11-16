@@ -29,9 +29,10 @@ The lookahead dataset does contain complete actions and trajectories.
 
 ## Equal-budget experiment setup
 
-- Four deterministic CPU tests passed: the deadline admits the expected number
+- Six deterministic CPU tests passed: the deadline admits the expected number
   of rounds, output matches fixed-round CEM for that count, mandatory first-round
-  overruns are reported, per-call statistics reset, and invalid budgets fail.
+  overruns are reported, per-call statistics reset, preprocessing consumes the allowance, unexpected slow
+  rounds report overruns, and invalid budgets fail.
 - The existing observation-cache demonstration still passes in both
   concatenation modes, including predictions, gradients, and selected actions.
 - A separate pretrained smoke test (seed 99001, horizon eight chunks, one-second
@@ -43,3 +44,17 @@ The lookahead dataset does contain complete actions and trajectories.
   altered round count, or hidden overrun. These checks do not assert a favorable
   task outcome.
 - Existing saved-data audits still pass. No earlier measured record was changed.
+
+## Completed equal-budget evaluation
+
+- All 180 episodes completed with the source hashes recorded in the protocol.
+- Audited all 2,100 planning calls, every action and position, intermediate
+  success checks, round admission, work counts, and timing totals. The audit
+  also confirms identical first-round costs across allowances at each goal
+  and horizon. All checks passed.
+- The plotter recomputed the summary exactly from the full records. Both
+  figures use all 20 goals per setting, with no fitted or fabricated points.
+- Retained all 154 observed timing overruns, including 134 in the one-second,
+  40-action setting. Actual mean time appears beside nominal allowances.
+- Existing feedback, caching, optimizer, and lookahead evidence still passes
+  its saved-data audit. Earlier experiment records are unchanged.
