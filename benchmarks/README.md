@@ -120,7 +120,7 @@ and its checkpoint are extracted. SHA-256 checks verify the downloads.
   smooth=.01, initial step size=10. No convexity/global-optimality claim for
   the learned goal cost.
 
-All use horizon 5; the first comparison executes 5 model chunks before feedback,
+The original comparisons use horizon 5; the first executes 5 model chunks before feedback,
 while MPC1 executes 1. All allow at most 15 chunks (75 physical actions).
 They see the same image/proprioceptive inputs;
 there is no privileged collision geometry in their costs. The runner steps the
@@ -217,7 +217,7 @@ The released assets are the same as those used by `wall_control`.
 Timing includes observation encoding and CEM optimization, with GPU
 synchronization and warmup. Simulator stepping and GIF generation are
 excluded. This sweep uses PyTorch 2.6 on an Apple M2 Pro, with CPU fallback
-for image resizing. Compare timings within this sweep, since earlier
+enabled. Compare timings within this sweep, since earlier
 experiments used a different software environment.
 
 After all 80 episodes complete, copy `protocol.json` and `runs.json` to
@@ -226,3 +226,32 @@ After all 80 episodes complete, copy `protocol.json` and `runs.json` to
 lookahead length and mean total planning time per episode. Lines connect
 measured settings in horizon order. Candidate count stays fixed, while
 longer model rollouts require more work per candidate.
+
+### Completed lookahead results
+
+All 80 episodes completed on the 20 prespecified paired goals. The versioned
+`lookahead_runs.json` includes trajectories, actions, per-call times, and final
+outcomes. `lookahead_summary.json` contains the aggregate metrics.
+
+| Lookahead (physical actions) | Goals reached | Mean seconds per plan | Mean seconds per episode |
+| --- | ---: | ---: | ---: |
+| 5 | 7/20 | 2.7 | 30.6 |
+| 15 | 14/20 | 8.2 | 62.1 |
+| 25 | 19/20 | 12.4 | 85.6 |
+| 40 | 17/20 | 18.7 | 210.3 |
+
+Success increases from 35% to 95% between 5 and 25 actions of lookahead.
+Extending lookahead to 40 actions reaches fewer goals and takes about 2.5
+times as much total planning time as 25 actions. The 40-action controller
+reaches one goal missed by the 25-action controller, but misses three goals
+that the 25-action controller reaches. It makes 11.25 planning calls per
+episode on average, compared with 6.9 for the 25-action controller.
+
+Per-plan time pools all calls. Episode time averages the total time across
+all 20 goals, including failures. Wall-clock timings varied during the
+desktop run; the software environment and complete records are retained.
+
+The generator validates all 80 records, paired start and goal positions,
+action and trajectory lengths, final distances, success flags, and timing
+totals before plotting. The course report places this figure in Results,
+alongside the corresponding numerical comparison.

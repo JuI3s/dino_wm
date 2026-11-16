@@ -1,0 +1,10 @@
+{
+  "hardware": "Apple M2 Pro, 32 GB RAM",
+  "runtime": "Python 3.12, PyTorch 2.6.0, torchvision 0.21.0",
+  "device": "MPS",
+  "fallback": "PYTORCH_ENABLE_MPS_FALLBACK=1",
+  "date": "2026-11-15",
+  "checkpoint": "released epoch-65 Wall checkpoint",
+  "comparison": "timings compared within sweep",
+  "benchmark_commit": "9e94ac8dd24fd46bf6aa26629cfe9ea6ac2856b9"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "horizon_chunks": 1,
+    "lookahead_actions": 5,
+    "n": 20,
+    "successes": 7,
+    "mean_planning_s": 30.61458338104917,
+    "mean_distance": 15.175882131548288,
+    "mean_replans": 11.25,
+    "pooled_seconds_per_plan": 2.7212963005377038,
+    "success_wins_vs_h5": 0,
+    "success_losses_vs_h5": 12
+  },
+  {
+    "horizon_chunks": 3,
+    "lookahead_actions": 15,
+    "n": 20,
+    "successes": 14,
+    "mean_planning_s": 62.086733022599944,
+    "mean_distance": 8.770293540748757,
+    "mean_replans": 7.55,
+    "pooled_seconds_per_plan": 8.22340834736423,
+    "success_wins_vs_h5": 0,
+    "success_losses_vs_h5": 5
+  },
+  {
+    "horizon_chunks": 5,
+    "lookahead_actions": 25,
+    "n": 20,
+    "successes": 19,
+    "mean_planning_s": 85.55819870840023,
+    "mean_distance": 4.141206164527794,
+    "mean_replans": 6.9,
+    "pooled_seconds_per_plan": 12.39973894324641,
+    "success_wins_vs_h5": 0,
+    "success_losses_vs_h5": 0
+  },
+  {
+    "horizon_chunks": 8,
+    "lookahead_actions": 40,
+    "n": 20,
+    "successes": 17,
+    "mean_planning_s": 210.2514332708502,
+    "mean_distance": 3.413737870031974,
+    "mean_replans": 11.25,
+    "pooled_seconds_per_plan": 18.68901629074224,
+    "success_wins_vs_h5": 1,
+    "success_losses_vs_h5": 3
+  }
+]
